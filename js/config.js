@@ -4,7 +4,7 @@
  */
 const CONFIG = {
   gameName: 'CODE QUEST: ภารกิจนักคิด',
-  version: '1.1.1',
+  version: '1.2.0',
   testVersion: 'CT-P5-v1',
   grade: 'ป.5',
 

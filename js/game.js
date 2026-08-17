@@ -1,5 +1,5 @@
 /**
- * Game Hub — ภาพนิ่งแต่ละด่าน + เรียงลำดับขั้นตอน
+ * Game Hub — เดิน/กระโดดไปประตู แล้วเรียงลำดับขั้นตอน
  */
 const GameApp = {
   session: null,
@@ -76,9 +76,28 @@ const GameApp = {
     Auth.updateSession({ unlockedLevel: this.unlocked });
   },
 
+  bindPad() {
+    if (this._padBound) return;
+    this._padBound = true;
+    const bind = (id, code) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const down = (e) => { e.preventDefault(); Platformer.setTouch(code, true); };
+      const up = (e) => { e.preventDefault(); Platformer.setTouch(code, false); };
+      el.addEventListener('pointerdown', down);
+      el.addEventListener('pointerup', up);
+      el.addEventListener('pointerleave', up);
+      el.addEventListener('pointercancel', up);
+    };
+    bind('padLeft', 'ArrowLeft');
+    bind('padRight', 'ArrowRight');
+    bind('padJump', 'Space');
+  },
+
   showHub() {
     this.currentLevel = null;
     this.puzzleOpen = false;
+    if (typeof Platformer !== 'undefined') Platformer.stop();
     document.getElementById('hubView').classList.remove('hidden');
     document.getElementById('playView').classList.add('hidden');
 
@@ -160,10 +179,30 @@ const GameApp = {
       lessonEl.classList.remove('hidden');
     }
 
-    const still = document.getElementById('levelStill');
-    if (still) still.innerHTML = getLevelArt(level.id);
+    const panel = document.getElementById('puzzlePanel');
+    if (panel) panel.classList.add('hidden');
+    this.puzzleOpen = false;
+    document.getElementById('feedbackBox').textContent =
+      'เดินช้า ๆ ด้วย ← → กดกระโดดค้างเพื่อกระโดดสูง ปล่อยแล้วจะตกเร็ว — ไปที่โลงหินแล้วเรียงขั้นตอน (เก็บดาวได้แต่ไม่บังคับ)';
 
-    this.showPuzzle();
+    const canvas = document.getElementById('gameCanvas');
+    this.bindPad();
+    const startPlay = () => {
+      Platformer.onDoor = () => this.showPuzzle();
+      Platformer.onDie = () => {
+        const fb = document.getElementById('feedbackBox');
+        if (fb) fb.textContent = 'ตกหรือโดนหนาม — จะเกิดใหม่ที่จุดเริ่ม อีกสักครู่';
+      };
+      Platformer.load(level);
+    };
+    if (canvas) {
+      if (!Platformer.ready) {
+        Platformer.init(canvas).then(startPlay);
+      } else {
+        Platformer.resize();
+        startPlay();
+      }
+    }
   },
 
   shufflePuzzle(level) {
@@ -192,7 +231,7 @@ const GameApp = {
     const title = document.getElementById('puzzleTitle');
     if (title) title.textContent = this.currentLevel.puzzle.title;
     document.getElementById('feedbackBox').textContent =
-      this.currentLevel.puzzle.hint + ' — เรียงจากบนลงล่าง แล้วกดตรวจลำดับ';
+      'ถึงประตูแล้ว! ' + this.currentLevel.puzzle.hint + ' — เรียงจากบนลงล่าง แล้วกดตรวจลำดับ';
     this.renderProgram();
     const runBtn = document.getElementById('btnRun');
     if (runBtn) runBtn.textContent = 'ตรวจลำดับ';
@@ -241,13 +280,16 @@ const GameApp = {
 
   resetBoard() {
     this.shufflePuzzle(this.currentLevel);
-    this.showPuzzle();
-    document.getElementById('feedbackBox').textContent = 'เริ่มใหม่ — ดูภาพแล้วเรียงขั้นตอนอีกครั้ง';
+    this.puzzleOpen = false;
+    const panel = document.getElementById('puzzlePanel');
+    if (panel) panel.classList.add('hidden');
+    document.getElementById('feedbackBox').textContent = 'เริ่มด่านใหม่ — เดินไปโลงหินอีกครั้ง';
+    if (this.currentLevel) Platformer.load(this.currentLevel);
   },
 
   async submitPuzzle() {
     if (!this.puzzleOpen) {
-      document.getElementById('feedbackBox').textContent = 'เรียงขั้นตอนจากภาพนิ่ง แล้วกดตรวจลำดับ';
+      document.getElementById('feedbackBox').textContent = 'เดินไปให้ถึงโลงหินก่อน แล้วค่อยเรียงขั้นตอน';
       return;
     }
     this.attempt += 1;
@@ -337,7 +379,7 @@ const GameApp = {
 
 function getFeedback(reason) {
   const tips = {
-    order: ['ลองตรวจลำดับขั้นอีกครั้ง จากเริ่มจนจบ', 'ดูภาพนิ่งแล้วคิดว่าอะไรต้องเกิดก่อน'],
+    order: ['ลองตรวจลำดับขั้นอีกครั้ง จากเริ่มจนจบ', 'คิดว่าอะไรต้องเกิดก่อน แล้วเรียงใหม่'],
     incomplete: ['ยังไม่ครบขั้นตอนที่ด่านนี้ต้องการ']
   };
   const list = tips[reason] || tips.incomplete;
@@ -356,25 +398,6 @@ function scoreAttempt({ success, commandCount, optimal, attempt, duration, error
   else if (score < 75) stars = 1;
   return { score, stars };
 }
-
-const GameEngine = {
-  soundOn: true,
-  _ac: null,
-  beep(freq, dur) {
-    if (!this.soundOn) return;
-    try {
-      const ctx = this._ac || (this._ac = new (window.AudioContext || window.webkitAudioContext)());
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.frequency.value = freq;
-      o.type = 'sine';
-      g.gain.value = 0.04;
-      o.connect(g); g.connect(ctx.destination);
-      o.start();
-      o.stop(ctx.currentTime + dur);
-    } catch (_) { /* ignore */ }
-  }
-};
 
 document.addEventListener('DOMContentLoaded', () => {
   if (!document.querySelector('[data-view]')) GameApp.init();

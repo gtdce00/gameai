@@ -30,7 +30,7 @@
     <section id="hubView">
       <div class="card" style="margin-bottom:1rem;">
         <h2 style="margin:0; font-family:var(--font-display);">เลือกด่านภารกิจ</h2>
-        <p class="muted" style="margin:0.4rem 0 0;">แต่ละด่านมีภาพนิ่ง + บทเรียนสั้น ๆ แล้วเรียงขั้นตอน · ไม่ต้องกระโดดเก็บเหรียญ</p>
+        <p class="muted" style="margin:0.4rem 0 0;">เดินช้า ๆ กระโดดแบบมาริโอ้ไปโลงหิน แล้วเรียงขั้นตอน · เก็บดาวได้แต่ไม่บังคับ</p>
         <div class="progress" style="margin-top:0.8rem;"><span id="hubProgress" style="width:0%"></span></div>
         <div class="row" style="margin-top:0.6rem;">
           <span class="badge" id="hubProgressText">0 / 10 ด่าน</span>
@@ -57,18 +57,23 @@
 
       <div class="play-layout">
         <div class="panel">
-          <h2>ภาพสถานการณ์</h2>
+          <h2>โลกดิจิทัล</h2>
           <div class="board-wrap">
-            <div id="levelStill" class="level-still" aria-label="ภาพนิ่งของด่าน"></div>
+            <canvas id="gameCanvas" width="960" height="380" aria-label="ด่านแพลตฟอร์มเมอร์"></canvas>
+          </div>
+          <div class="touch-pad" aria-label="ปุ่มสัมผัส">
+            <button class="btn btn-secondary" type="button" id="padLeft">◀ ซ้าย</button>
+            <button class="btn btn-primary" type="button" id="padJump">▲ กระโดด</button>
+            <button class="btn btn-secondary" type="button" id="padRight">ขวา ▶</button>
           </div>
           <div class="toolbar">
             <button class="btn btn-success" type="button" id="btnRun">ตรวจลำดับ</button>
-            <button class="btn btn-secondary" type="button" id="btnReset">↺ สุ่มลำดับใหม่</button>
+            <button class="btn btn-secondary" type="button" id="btnReset">↺ เริ่มด่านใหม่</button>
             <button class="btn btn-secondary hidden" type="button" id="btnClear">ล้างคำสั่ง</button>
           </div>
-          <div class="feedback-box" id="feedbackBox" role="status">ดูภาพนิ่ง แล้วเรียงขั้นตอนโปรแกรม</div>
+          <div class="feedback-box" id="feedbackBox" role="status">เดินไปโลงหิน แล้วเรียงขั้นตอนโปรแกรม</div>
         </div>
-        <div class="panel puzzle-panel" id="puzzlePanel">
+        <div class="panel puzzle-panel hidden" id="puzzlePanel">
           <h3 id="puzzleTitle">เรียงลำดับขั้นตอน</h3>
           <p class="muted" style="margin-top:0;">คลิก ↑ ↓ หรือลาก เพื่อเรียงจากบนลงล่าง</p>
           <div class="block-palette hidden" id="blockPalette"></div>
@@ -102,6 +107,7 @@
   <script src="js/auth.js"></script>
   <script src="js/levels.js"></script>
   <script src="js/level-art.js"></script>
+  <script src="js/platformer.js"></script>
   <script src="js/game.js"></script>
 </body>
 </html>

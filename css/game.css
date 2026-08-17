@@ -62,12 +62,18 @@
 .board-wrap {
   position: relative;
   width: 100%;
-  overflow: auto;
+  overflow: hidden;
   border-radius: 16px;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(255,209,102,0.2), transparent 35%),
-    linear-gradient(160deg, #0f4c6e, #168a8a);
-  padding: 0.75rem;
+  background: #1a1230;
+  padding: 0.35rem;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 380px;
+  border-radius: 12px;
+  background: #1a1230;
 }
 
 .level-still {
@@ -81,7 +87,6 @@
   height: auto;
   border-radius: 12px;
 }
-.touch-pad { display: none; }
 
 .toolbar {
   display: flex;

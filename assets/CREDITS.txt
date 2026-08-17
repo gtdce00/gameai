@@ -1,14 +1,17 @@
 CODE QUEST — แหล่งภาพและสไปรต์
 
-1) Kenney Pixel Platformer (CC0 / Public Domain)
+1) Forbidden Graveyard 2D Platformer Tileset (โฟลเดอร์ PNG ในโปรเจกต์)
+   ใช้เป็นแอสเซ็ตหลักของเกม: พื้น แท่นอิฐ หนาม ดาว/เหรียญ โลงหิน (ประตู)
+   ต้นไม้ พุ่ม หลุมศพ โคม รั้ว ป้าย พื้นหลังสุสาน
+   คัดลอกไฟล์ที่เกมใช้ไปที่ assets/fg/ ชื่อสั้น
+
+2) Kenney Pixel Platformer (CC0 / Public Domain)
    https://kenney.nl/assets/pixel-platformer
-   https://opengameart.org/content/pixel-platformer-0
-   เครดิต: Kenney.nl (ไม่บังคับตามสัญญาอนุญาต CC0)
-   ใช้เป็นไทล์พื้น ตัวละครพิกเซล และพื้นหลัง
+   ใช้เฉพาะสไปรต์ตัวละคร (ชุด PNG ไม่มีตัวผู้เล่น)
+   ไฟล์: assets/characters/characters.png, dude.png
 
-2) ภาพประกอบสถานการณ์ข้อสอบ sit1–sit6, ตัวละคร hero-robot,
-   ประตู door-glow, เหรียญ coin-star, พื้นหลัง bg-hills
-   สร้างเฉพาะโปรเจกต์นี้สำหรับงานวิจัยในชั้นเรียน
+3) ภาพประกอบสถานการณ์ข้อสอบ sit1–sit6 และไอคอนเก่าใน assets/
+   สร้างเฉพาะโปรเจกต์นี้สำหรับงานวิจัยในชั้นเรียน (ไม่ใช้ในด่านเดินแล้ว)
 
-3) แผนภาพรายข้อ 1–30 เป็น SVG ใน js/question-art.js
+4) แผนภาพรายข้อ 1–30 เป็น SVG ใน js/question-art.js
    สร้างเฉพาะโปรเจกต์นี้ ไม่ได้คัดลอกจากอินเทอร์เน็ต

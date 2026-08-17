@@ -21,11 +21,52 @@ function Read-Text($rel) {
   return Get-Content -Path $path -Raw -Encoding UTF8
 }
 
+function To-DataUri($relPath) {
+  $path = Join-Path $root $relPath
+  if (-not (Test-Path $path)) { return $null }
+  $bytes = [IO.File]::ReadAllBytes($path)
+  return ('data:image/png;base64,' + [Convert]::ToBase64String($bytes))
+}
+
 $css = @(
   'css/style.css',
   'css/game.css',
   'css/dashboard.css'
 ) | ForEach-Object { Read-Text $_ }
+
+$assetMap = [ordered]@{
+  ground = 'assets/fg/ground.png'
+  groundL = 'assets/fg/ground-left.png'
+  groundR = 'assets/fg/ground-right.png'
+  brick = 'assets/fg/brick.png'
+  spike = 'assets/fg/spike.png'
+  bonus = 'assets/fg/bonus.png'
+  box = 'assets/fg/box.png'
+  coin = 'assets/fg/coin.png'
+  coin2 = 'assets/fg/coin2.png'
+  star = 'assets/fg/star.png'
+  door = 'assets/fg/door.png'
+  tree = 'assets/fg/tree.png'
+  bush = 'assets/fg/bush.png'
+  headstone = 'assets/fg/headstone.png'
+  lantern = 'assets/fg/lantern.png'
+  fence = 'assets/fg/fence.png'
+  flag = 'assets/fg/flag.png'
+  bg = 'assets/fg/bg.png'
+  bg2 = 'assets/fg/bg2.png'
+  chars = 'assets/characters/characters.png'
+  dude = 'assets/characters/dude.png'
+}
+$assetLines = New-Object System.Collections.Generic.List[string]
+[void]$assetLines.Add('window.CQ_ASSETS = {')
+foreach ($key in $assetMap.Keys) {
+  $uri = To-DataUri $assetMap[$key]
+  if ($uri) {
+    [void]$assetLines.Add(('  ' + $key + ': "' + $uri + '",'))
+  }
+}
+[void]$assetLines.Add('};')
+$assetJs = [string]::Join("`n", $assetLines)
 
 $js = @(
   'js/config.js',
@@ -37,6 +78,7 @@ $js = @(
   'js/login.js',
   'js/levels.js',
   'js/level-art.js',
+  'js/platformer.js',
   'js/game.js',
   'js/result.js',
   'js/dashboard.js',
@@ -53,8 +95,6 @@ if ($app -match '(?s)<body>(.*)</body>') {
 $body = [regex]::Replace($body, '<link[^>]*>', '')
 $body = [regex]::Replace($body, '(?s)<script\b[^>]*>.*?</script>', '')
 $body = $body.Trim()
-
-$routerPatch = ''
 
 $out = @"
 <!DOCTYPE html>
@@ -74,6 +114,8 @@ $($css -join "`n")
 <body>
 $body
   <script>
+$assetJs
+
 $($js -join "`n`n")
   </script>
 </body>
