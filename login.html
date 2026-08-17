@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>เข้าสู่ระบบ | CODE QUEST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🤖</div>
+        <div>
+          <h1>CODE QUEST</h1>
+          <p>เข้าสู่ระบบ</p>
+        </div>
+      </div>
+      <a class="btn btn-ghost" href="index.html">หน้าแรก</a>
+    </header>
+
+    <div class="grid-2">
+      <section class="card" id="studentLoginCard">
+        <h2 style="margin-top:0; font-family: var(--font-display);">นักเรียน</h2>
+        <p class="muted">กรอกรหัสนักเรียน ชั้น และเลขที่ (ทดลอง: P001 / 5/1 / 1)</p>
+        <div id="studentError" class="alert alert-error hidden" role="alert"></div>
+        <form id="studentForm">
+          <div class="field">
+            <label for="studentId">รหัสนักเรียน</label>
+            <input id="studentId" name="studentId" required autocomplete="username" placeholder="เช่น P001" />
+          </div>
+          <div class="field">
+            <label for="className">ชั้น</label>
+            <input id="className" name="className" required placeholder="เช่น 5/1" />
+          </div>
+          <div class="field">
+            <label for="number">เลขที่</label>
+            <input id="number" name="number" required inputmode="numeric" placeholder="เช่น 1" />
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="studentSubmit">เข้าสู่ระบบ</button>
+        </form>
+      </section>
+
+      <section class="card" id="teacherLoginCard">
+        <h2 style="margin-top:0; font-family: var(--font-display);">ครู / ผู้วิจัย</h2>
+        <p class="muted">เข้าสู่ Dashboard เพื่อดูข้อมูลและ Export</p>
+        <div id="teacherError" class="alert alert-error hidden" role="alert"></div>
+        <form id="teacherForm">
+          <div class="field">
+            <label for="teacherPassword">รหัสผ่านครู</label>
+            <input id="teacherPassword" type="password" required placeholder="รหัสผ่าน" />
+          </div>
+          <button class="btn btn-secondary btn-block" type="submit">เข้า Dashboard</button>
+        </form>
+        <p class="muted" style="margin-top:1rem; font-size:0.9rem;">
+          Demo: รหัสผ่านเริ่มต้นดูที่ <code>js/config.js</code> → <code>teacherPassword</code>
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <div id="loading" class="loading-overlay hidden"><div class="loading-box">กำลังเข้าสู่ระบบ...</div></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

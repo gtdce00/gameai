@@ -1,0 +1,15 @@
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor
+.vscode/
+.cursor/
+*.canvas.data.json
+
+# Local QA output
+tools/qa-last-report.json
+
+# Download cache (runtime sprites live in assets/characters, tiles, icons, questions)
+assets/_dl/

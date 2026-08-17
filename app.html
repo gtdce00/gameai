@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CODE QUEST: ภารกิจนักคิด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <!-- HOME -->
+  <section data-view="home" class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🤖</div>
+        <div>
+          <h1>CODE QUEST</h1>
+          <p>ภารกิจนักคิด — เกมการศึกษาเพื่อทักษะการคิดเชิงคำนวณ</p>
+        </div>
+      </div>
+    </header>
+    <section class="card hero-panel">
+      <div>
+        <span class="badge">สำหรับนักเรียนชั้น ป.5</span>
+        <h2 style="font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0.6rem 0;">
+          ผจญภัยในโลกดิจิทัลกับ Robot นักสำรวจ
+        </h2>
+        <p class="muted">เข้าสู่ระบบแล้วเล่นเกมเรียงขั้นตอน 10 ด่าน (ภาพนิ่งแต่ละด่าน)</p>
+        <div class="row" style="margin-top: 1.2rem;">
+          <button class="btn btn-primary" type="button" onclick="navigateTo('login')">เข้าสู่ระบบนักเรียน</button>
+          <button class="btn btn-secondary" type="button" onclick="navigateTo('login')">สำหรับครู / วิจัย</button>
+        </div>
+        <div id="homeResumeBox" class="card-soft hidden" style="margin-top:1rem;">
+          <p id="homeResumeText" style="margin:0 0 0.75rem; font-weight:700;"></p>
+          <div class="row">
+            <button class="btn btn-success" type="button" onclick="continueStudentSession()">ทำต่อภารกิจ</button>
+            <button class="btn btn-secondary" type="button" onclick="logoutAndStayHome()">ออกจากระบบ / เริ่มใหม่</button>
+          </div>
+        </div>
+      </div>
+      <div class="robot-hero" role="img" aria-label="Robot นักสำรวจ"></div>
+    </section>
+    <p class="footer-note">เครื่องมือวิจัยในชั้นเรียน · เปิดไฟล์นี้ไฟล์เดียวก็ใช้งานได้ทั้งระบบ</p>
+  </section>
+
+  <!-- LOGIN -->
+  <section data-view="login" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🤖</div>
+        <div>
+          <h1>CODE QUEST</h1>
+          <p>เข้าสู่ระบบ</p>
+        </div>
+      </div>
+      <button class="btn btn-ghost" type="button" onclick="navigateTo('home')">หน้าแรก</button>
+    </header>
+    <div class="grid-2">
+      <section class="card">
+        <h2 style="margin-top:0; font-family: var(--font-display);">นักเรียน</h2>
+        <p class="muted">กรอกรหัสนักเรียน ชั้น และเลขที่ (ทดลอง: P001 / 5/1 / 1)</p>
+        <div id="loginResumeBox" class="alert alert-info hidden" style="margin-bottom:1rem;">
+          <p id="loginResumeText" style="margin:0 0 0.6rem;"></p>
+          <div class="row">
+            <button class="btn btn-success" type="button" onclick="continueStudentSession()">ทำต่อ</button>
+            <button class="btn btn-secondary" type="button" onclick="logoutAndStayHome()">ใช้บัญชีอื่น</button>
+          </div>
+        </div>
+        <div id="studentError" class="alert alert-error hidden" role="alert"></div>
+        <form id="studentForm">
+          <div class="field">
+            <label for="studentId">รหัสนักเรียน</label>
+            <input id="studentId" required autocomplete="username" placeholder="เช่น P001" />
+          </div>
+          <div class="field">
+            <label for="className">ชั้น</label>
+            <input id="className" required placeholder="เช่น 5/1" />
+          </div>
+          <div class="field">
+            <label for="number">เลขที่</label>
+            <input id="number" required inputmode="numeric" placeholder="เช่น 1" />
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="studentSubmit">เข้าสู่ระบบ</button>
+        </form>
+      </section>
+      <section class="card">
+        <h2 style="margin-top:0; font-family: var(--font-display);">ครู / ผู้วิจัย</h2>
+        <p class="muted">เข้าสู่ Dashboard เพื่อดูข้อมูลและ Export</p>
+        <div id="teacherError" class="alert alert-error hidden" role="alert"></div>
+        <form id="teacherForm">
+          <div class="field">
+            <label for="teacherPassword">รหัสผ่านครู</label>
+            <input id="teacherPassword" type="password" required placeholder="รหัสผ่าน" />
+          </div>
+          <button class="btn btn-secondary btn-block" type="submit">เข้า Dashboard</button>
+        </form>
+      </section>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section data-view="game" class="game-shell hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🤖</div>
+        <div>
+          <h1>CODE QUEST</h1>
+          <p id="hubStudent">Game Hub</p>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn-ghost sound-toggle" type="button" id="btnSound" aria-pressed="true">เสียง: เปิด</button>
+        <button class="btn btn-ghost" type="button" id="btnLogout">ออกจากระบบ</button>
+      </div>
+    </header>
+    <section id="hubView">
+      <div class="card" style="margin-bottom:1rem;">
+        <h2 style="margin:0; font-family:var(--font-display);">เลือกด่านภารกิจ</h2>
+        <p class="muted" style="margin:0.4rem 0 0;">แต่ละด่านมีภาพนิ่ง + บทเรียนสั้น ๆ แล้วเรียงขั้นตอน · ไม่ต้องกระโดดเก็บเหรียญ</p>
+        <div class="progress" style="margin-top:0.8rem;"><span id="hubProgress" style="width:0%"></span></div>
+        <div class="row" style="margin-top:0.6rem;">
+          <span class="badge" id="hubProgressText">0 / 10 ด่าน</span>
+          <span class="badge badge-warn hidden" id="postReadyBadge">ผ่านครบ 10 ด่านแล้ว</span>
+          <button class="btn btn-success hidden" type="button" id="btnGoPost">ดูผลสรุป</button>
+        </div>
+      </div>
+      <div class="hub-grid" id="levelGrid"></div>
+    </section>
+    <section id="playView" class="hidden">
+      <div class="card" style="margin-bottom:0.8rem;">
+        <div class="row">
+          <button class="btn btn-secondary" type="button" id="btnBackHub">← กลับ Hub</button>
+          <div class="spacer"></div>
+          <span class="badge" id="playLevelBadge">Level 1</span>
+          <span class="badge badge-ok" id="playSkillBadge">CT4</span>
+        </div>
+        <h2 id="playTitle" style="margin:0.5rem 0 0.2rem; font-family:var(--font-display);"></h2>
+        <p id="playObjective" class="muted" style="margin:0;"></p>
+        <p id="levelLesson" class="feedback-box" style="margin-top:0.6rem;"></p>
+      </div>
+      <div class="play-layout">
+        <div class="panel">
+          <h2>ภาพสถานการณ์</h2>
+          <div class="board-wrap">
+            <div id="levelStill" class="level-still" aria-label="ภาพนิ่งของด่าน"></div>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-success" type="button" id="btnRun">ตรวจลำดับ</button>
+            <button class="btn btn-secondary" type="button" id="btnReset">↺ สุ่มลำดับใหม่</button>
+            <button class="btn btn-secondary hidden" type="button" id="btnClear">ล้างคำสั่ง</button>
+          </div>
+          <div class="feedback-box" id="feedbackBox" role="status">ดูภาพนิ่ง แล้วเรียงขั้นตอนโปรแกรม</div>
+        </div>
+        <div class="panel puzzle-panel" id="puzzlePanel">
+          <h3 id="puzzleTitle">เรียงลำดับขั้นตอน</h3>
+          <p class="muted" style="margin-top:0;">คลิก ↑ ↓ หรือลาก เพื่อเรียงจากบนลงล่าง</p>
+          <div class="block-palette hidden" id="blockPalette"></div>
+          <div class="program-list" id="programList" aria-label="ลำดับขั้นตอน"></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- RESULT -->
+  <section data-view="result" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🤖</div>
+        <div>
+          <h1>ผลการพัฒนา</h1>
+          <p id="resultStudent">CODE QUEST</p>
+        </div>
+      </div>
+      <button class="btn btn-ghost" type="button" id="btnLogoutResult">ออกจากระบบ</button>
+    </header>
+    <section class="card center">
+      <div class="robot-hero" style="margin-bottom:1rem;" aria-hidden="true"></div>
+      <h2 style="font-family:var(--font-display); margin-top:0;">ภารกิจสำเร็จ!</h2>
+      <p id="encourage" class="muted">เก่งมากที่พยายามจนจบภารกิจ</p>
+    </section>
+    <section class="grid-2" style="margin-top:1rem;">
+      <div class="card center">
+        <div class="badge">ผ่านด่าน</div>
+        <p id="preScore" style="font-family:var(--font-display); font-size:2.4rem; margin:0.4rem 0;">– / 10</p>
+        <p class="muted" id="prePercent">ภารกิจภาพนิ่ง</p>
+      </div>
+      <div class="card center">
+        <div class="badge badge-ok">คะแนนเฉลี่ย</div>
+        <p style="font-family:var(--font-display); font-size:2.4rem; margin:0.4rem 0;" id="postScore">– / 100</p>
+        <p class="muted" id="postPercent">จากด่านที่ผ่าน</p>
+      </div>
+    </section>
+    <section class="card" style="margin-top:1rem;">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <div class="badge badge-warn">ดาวรวม</div>
+          <p id="diffScore" style="font-family:var(--font-display); font-size:2rem; margin:0.4rem 0;">0 / 30</p>
+        </div>
+        <div class="center">
+          <div class="badge">ครั้งที่ลอง</div>
+          <p style="font-family:var(--font-display); font-size:2rem; margin:0.4rem 0;" id="gameProgress">0</p>
+        </div>
+      </div>
+      <p class="muted" id="closingMsg">การพัฒนาของเธอมาจากการฝึกคิดและลองแก้ปัญหาด้วยตนเอง</p>
+      <div class="row" style="margin-top:1rem; justify-content:center;">
+        <button class="btn btn-secondary" type="button" onclick="navigateTo('game')">กลับไปเล่นด่าน</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section data-view="dashboard" class="dash-shell hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">📊</div>
+        <div>
+          <h1>Teacher Dashboard</h1>
+          <p>CODE QUEST · ข้อมูลวิจัยในชั้นเรียน</p>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn-ghost" type="button" id="btnExportCSV">Export CSV</button>
+        <button class="btn btn-ghost" type="button" id="btnExportJSON">Export JSON</button>
+        <button class="btn btn-ghost" type="button" id="btnLogoutDash">ออกจากระบบ</button>
+      </div>
+    </header>
+    <section class="stat-grid" id="statGrid"></section>
+    <section class="charts">
+      <div class="chart-card">
+        <h3>คะแนนเฉลี่ยแต่ละด่าน</h3>
+        <div class="bar-chart" id="chartPrePost"></div>
+      </div>
+      <div class="chart-card">
+        <h3>จำนวนผู้ผ่านแต่ละด่าน</h3>
+        <div class="bar-chart" id="chartLevels"></div>
+      </div>
+    </section>
+    <section class="filters">
+      <input id="searchInput" type="search" placeholder="ค้นหารหัส / ชื่อ" />
+      <select id="classFilter"><option value="">ทุกชั้น</option></select>
+      <select id="statusFilter">
+        <option value="">ทุกสถานะ</option>
+        <option value="NOT_STARTED">ยังไม่เริ่ม</option>
+        <option value="PLAYING">กำลังเล่น</option>
+        <option value="GAME_COMPLETED">ผ่านครบ 10 ด่าน</option>
+      </select>
+    </section>
+    <section class="table-wrap">
+      <table class="data" id="studentTable">
+        <thead>
+          <tr>
+            <th>นักเรียน</th><th>ชั้น</th><th>ด่านที่ผ่าน</th><th>คะแนนเฉลี่ย</th>
+            <th>ดาวรวม</th><th>ครั้งที่ลอง</th><th>สถานะ</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </section>
+
+  <div id="resultModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="modalTitle">ผ่านด่าน!</h3>
+      <p id="modalStars" class="stars">⭐⭐⭐</p>
+      <p id="modalScore"></p>
+      <p id="modalMsg" class="muted"></p>
+      <div class="row" style="justify-content:center; margin-top:1rem;">
+        <button class="btn btn-secondary" type="button" id="modalRetry">ลองอีกครั้ง</button>
+        <button class="btn btn-primary" type="button" id="modalNext">ด่านถัดไป</button>
+        <button class="btn btn-success hidden" type="button" id="modalHub">กลับ Hub</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="detailModal" class="modal-backdrop hidden" style="display:none;">
+    <div class="modal" style="width:min(720px,100%); text-align:left; max-height:90vh; overflow:auto;">
+      <div class="row">
+        <h3 id="detailTitle" style="margin:0;">รายละเอียด</h3>
+        <div class="spacer"></div>
+        <button class="btn btn-secondary" type="button" id="detailClose">ปิด</button>
+      </div>
+      <div class="detail-grid" id="detailStats"></div>
+      <div class="table-wrap" style="box-shadow:none;">
+        <table class="data" id="detailLevels">
+          <thead>
+            <tr>
+              <th>Level</th><th>Score</th><th>Stars</th><th>Attempts</th>
+              <th>Time</th><th>Errors</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading" class="loading-overlay hidden"><div class="loading-box">กำลังโหลด...</div></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/level-art.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/result.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/spa.js"></script>
+</body>
+</html>

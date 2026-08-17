@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teacher Dashboard | CODE QUEST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="dash-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">📊</div>
+        <div>
+          <h1>Teacher Dashboard</h1>
+          <p>CODE QUEST · ข้อมูลวิจัยในชั้นเรียน</p>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn-ghost" type="button" id="btnExportCSV">Export CSV</button>
+        <button class="btn btn-ghost" type="button" id="btnExportJSON">Export JSON</button>
+        <button class="btn btn-ghost" type="button" id="btnLogout">ออกจากระบบ</button>
+      </div>
+    </header>
+
+    <section class="stat-grid" id="statGrid"></section>
+
+    <section class="charts">
+      <div class="chart-card">
+        <h3>คะแนนเฉลี่ยแต่ละด่าน</h3>
+        <div class="bar-chart" id="chartPrePost"></div>
+      </div>
+      <div class="chart-card">
+        <h3>จำนวนผู้ผ่านแต่ละด่าน</h3>
+        <div class="bar-chart" id="chartLevels"></div>
+      </div>
+    </section>
+
+    <section class="filters">
+      <input id="searchInput" type="search" placeholder="ค้นหารหัส / ชื่อ" />
+      <select id="classFilter">
+        <option value="">ทุกชั้น</option>
+      </select>
+      <select id="statusFilter">
+        <option value="">ทุกสถานะ</option>
+        <option value="NOT_STARTED">ยังไม่เริ่ม</option>
+        <option value="PLAYING">กำลังเล่น</option>
+        <option value="GAME_COMPLETED">ผ่านครบ 10 ด่าน</option>
+      </select>
+    </section>
+
+    <section class="table-wrap">
+      <table class="data" id="studentTable">
+        <thead>
+          <tr>
+            <th>นักเรียน</th>
+            <th>ชั้น</th>
+            <th>ด่านที่ผ่าน</th>
+            <th>คะแนนเฉลี่ย</th>
+            <th>ดาวรวม</th>
+            <th>ครั้งที่ลอง</th>
+            <th>สถานะ</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </div>
+
+  <div id="detailModal" class="modal-backdrop hidden" style="display:none;">
+    <div class="modal" style="width:min(720px,100%); text-align:left; max-height:90vh; overflow:auto;">
+      <div class="row">
+        <h3 id="detailTitle" style="margin:0;">รายละเอียด</h3>
+        <div class="spacer"></div>
+        <button class="btn btn-secondary" type="button" id="detailClose">ปิด</button>
+      </div>
+      <div class="detail-grid" id="detailStats"></div>
+      <div class="table-wrap" style="box-shadow:none;">
+        <table class="data" id="detailLevels">
+          <thead>
+            <tr>
+              <th>Level</th>
+              <th>Score</th>
+              <th>Stars</th>
+              <th>Attempts</th>
+              <th>Time</th>
+              <th>Errors</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

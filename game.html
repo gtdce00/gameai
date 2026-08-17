@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Game | CODE QUEST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🤖</div>
+        <div>
+          <h1>CODE QUEST</h1>
+          <p id="hubStudent">Game Hub</p>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn-ghost sound-toggle" type="button" id="btnSound" aria-pressed="true">เสียง: เปิด</button>
+        <button class="btn btn-ghost" type="button" id="btnLogout">ออกจากระบบ</button>
+      </div>
+    </header>
+
+    <!-- HUB -->
+    <section id="hubView">
+      <div class="card" style="margin-bottom:1rem;">
+        <h2 style="margin:0; font-family:var(--font-display);">เลือกด่านภารกิจ</h2>
+        <p class="muted" style="margin:0.4rem 0 0;">แต่ละด่านมีภาพนิ่ง + บทเรียนสั้น ๆ แล้วเรียงขั้นตอน · ไม่ต้องกระโดดเก็บเหรียญ</p>
+        <div class="progress" style="margin-top:0.8rem;"><span id="hubProgress" style="width:0%"></span></div>
+        <div class="row" style="margin-top:0.6rem;">
+          <span class="badge" id="hubProgressText">0 / 10 ด่าน</span>
+          <span class="badge badge-warn hidden" id="postReadyBadge">ผ่านครบ 10 ด่านแล้ว</span>
+          <a class="btn btn-success hidden" id="btnGoPost" href="result.html">ดูผลสรุป</a>
+        </div>
+      </div>
+      <div class="hub-grid" id="levelGrid"></div>
+    </section>
+
+    <!-- PLAY -->
+    <section id="playView" class="hidden">
+      <div class="card" style="margin-bottom:0.8rem;">
+        <div class="row">
+          <button class="btn btn-secondary" type="button" id="btnBackHub">← กลับ Hub</button>
+          <div class="spacer"></div>
+          <span class="badge" id="playLevelBadge">Level 1</span>
+          <span class="badge badge-ok" id="playSkillBadge">CT4</span>
+        </div>
+        <h2 id="playTitle" style="margin:0.5rem 0 0.2rem; font-family:var(--font-display);"></h2>
+        <p id="playObjective" class="muted" style="margin:0;"></p>
+        <p id="levelLesson" class="feedback-box" style="margin-top:0.6rem;"></p>
+      </div>
+
+      <div class="play-layout">
+        <div class="panel">
+          <h2>ภาพสถานการณ์</h2>
+          <div class="board-wrap">
+            <div id="levelStill" class="level-still" aria-label="ภาพนิ่งของด่าน"></div>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-success" type="button" id="btnRun">ตรวจลำดับ</button>
+            <button class="btn btn-secondary" type="button" id="btnReset">↺ สุ่มลำดับใหม่</button>
+            <button class="btn btn-secondary hidden" type="button" id="btnClear">ล้างคำสั่ง</button>
+          </div>
+          <div class="feedback-box" id="feedbackBox" role="status">ดูภาพนิ่ง แล้วเรียงขั้นตอนโปรแกรม</div>
+        </div>
+        <div class="panel puzzle-panel" id="puzzlePanel">
+          <h3 id="puzzleTitle">เรียงลำดับขั้นตอน</h3>
+          <p class="muted" style="margin-top:0;">คลิก ↑ ↓ หรือลาก เพื่อเรียงจากบนลงล่าง</p>
+          <div class="block-palette hidden" id="blockPalette"></div>
+          <div class="program-list" id="programList" aria-label="ลำดับขั้นตอน"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="resultModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="modalTitle">ผ่านด่าน!</h3>
+      <p id="modalStars" class="stars">⭐⭐⭐</p>
+      <p id="modalScore"></p>
+      <p id="modalMsg" class="muted"></p>
+      <div class="row" style="justify-content:center; margin-top:1rem;">
+        <button class="btn btn-secondary" type="button" id="modalRetry">ลองอีกครั้ง</button>
+        <button class="btn btn-primary" type="button" id="modalNext">ด่านถัดไป</button>
+        <button class="btn btn-success hidden" type="button" id="modalHub">กลับ Hub</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading" class="loading-overlay hidden"><div class="loading-box">กำลังบันทึก...</div></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/level-art.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+student_id,name,class,number,status
+P001,เด็กชายตัวอย่าง หนึ่ง,5/1,1,NOT_STARTED
+P002,เด็กหญิงตัวอย่าง สอง,5/1,2,NOT_STARTED
+P003,เด็กชายตัวอย่าง สาม,5/2,1,NOT_STARTED

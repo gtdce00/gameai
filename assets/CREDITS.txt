@@ -1,0 +1,14 @@
+CODE QUEST — แหล่งภาพและสไปรต์
+
+1) Kenney Pixel Platformer (CC0 / Public Domain)
+   https://kenney.nl/assets/pixel-platformer
+   https://opengameart.org/content/pixel-platformer-0
+   เครดิต: Kenney.nl (ไม่บังคับตามสัญญาอนุญาต CC0)
+   ใช้เป็นไทล์พื้น ตัวละครพิกเซล และพื้นหลัง
+
+2) ภาพประกอบสถานการณ์ข้อสอบ sit1–sit6, ตัวละคร hero-robot,
+   ประตู door-glow, เหรียญ coin-star, พื้นหลัง bg-hills
+   สร้างเฉพาะโปรเจกต์นี้สำหรับงานวิจัยในชั้นเรียน
+
+3) แผนภาพรายข้อ 1–30 เป็น SVG ใน js/question-art.js
+   สร้างเฉพาะโปรเจกต์นี้ ไม่ได้คัดลอกจากอินเทอร์เน็ต

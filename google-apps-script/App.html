@@ -1,0 +1,2951 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <base target="_top">
+  <title>CODE QUEST: เธ เธฒเธฃเธเธดเธเธเธฑเธเธเธดเธ”</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+/* CODE QUEST — Design System */
+:root {
+  --bg-top: #0b3d5c;
+  --bg-mid: #12708a;
+  --bg-bottom: #1fa3a3;
+  --surface: #ffffff;
+  --surface-soft: #eef8f8;
+  --ink: #123047;
+  --ink-muted: #4a667a;
+  --accent: #ff8a3d;
+  --accent-2: #ffd166;
+  --success: #2f9e6a;
+  --danger: #d64545;
+  --locked: #90a4ae;
+  --star: #f5c518;
+  --coin: #f0b429;
+  --robot: #5ec8ff;
+  --wall: #3d5a73;
+  --shadow: 0 10px 30px rgba(10, 40, 60, 0.18);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --font-display: "Fredoka", "Trebuchet MS", sans-serif;
+  --font-body: "Sarabun", "Segoe UI", sans-serif;
+  --touch: 48px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 209, 102, 0.22), transparent 35%),
+    radial-gradient(circle at 85% 10%, rgba(94, 200, 255, 0.25), transparent 30%),
+    linear-gradient(160deg, var(--bg-top), var(--bg-mid) 45%, var(--bg-bottom));
+  background-attachment: fixed;
+}
+
+body {
+  line-height: 1.5;
+}
+
+img { max-width: 100%; display: block; }
+button, input, select { font: inherit; }
+a { color: inherit; }
+
+.app-shell {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 1rem;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #7ad7ff, #3aa0d8);
+  box-shadow: var(--shadow);
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3vw, 1.8rem);
+  letter-spacing: 0.02em;
+}
+
+.brand p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.card-soft {
+  background: var(--surface-soft);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+}
+
+.btn {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  min-height: var(--touch);
+  padding: 0.7rem 1.35rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none;
+}
+
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #ff6b1a);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(255, 107, 26, 0.35);
+}
+
+.btn-secondary {
+  background: #e8f4f8;
+  color: var(--ink);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #3cb878, var(--success));
+  color: #fff;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.btn-block { width: 100%; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.field label {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.field input,
+.field select {
+  min-height: var(--touch);
+  border: 2px solid #d5e4ec;
+  border-radius: 14px;
+  padding: 0.65rem 0.9rem;
+  background: #fff;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 3px solid rgba(31, 163, 163, 0.35);
+  border-color: var(--bg-bottom);
+}
+
+.progress {
+  height: 14px;
+  background: #d9e8ef;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2ec4b6, #ff8a3d);
+  border-radius: inherit;
+  transition: width 0.25s ease;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: #e7f6f4;
+  color: #0f6b63;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.badge-warn { background: #fff3d6; color: #8a5a00; }
+.badge-lock { background: #eceff1; color: #546e7a; }
+.badge-ok { background: #e3f7ea; color: #1b7a45; }
+
+.alert {
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  margin: 0.75rem 0;
+  font-weight: 600;
+}
+
+.alert-error { background: #ffe5e5; color: #9b1c1c; }
+.alert-info { background: #e6f5ff; color: #0b4f78; }
+.alert-success { background: #e5f8ec; color: #176b3c; }
+.alert-warn { background: #fff6df; color: #7a5600; }
+
+.hidden { display: none !important; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.hero-panel {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.robot-hero {
+  width: min(280px, 100%);
+  margin: 0 auto;
+  aspect-ratio: 1;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255,255,255,0.55), transparent 40%),
+    linear-gradient(160deg, #7ad7ff, #2f8fc4 60%, #1d6f9a);
+  position: relative;
+  box-shadow: var(--shadow);
+  animation: floaty 3.2s ease-in-out infinite;
+}
+
+.robot-hero::before,
+.robot-hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.robot-hero::before {
+  top: 28%;
+  width: 46%;
+  height: 28%;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: inset 0 -8px 0 rgba(0,0,0,0.06);
+}
+
+.robot-hero::after {
+  bottom: 18%;
+  width: 58%;
+  height: 22%;
+  background: #ff8a3d;
+  border-radius: 14px;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.muted { color: var(--ink-muted); }
+.center { text-align: center; }
+.stack { display: flex; flex-direction: column; gap: 0.85rem; }
+.row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+.spacer { flex: 1; }
+
+.footer-note {
+  color: rgba(255,255,255,0.85);
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 30, 45, 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+}
+
+.loading-box {
+  background: #fff;
+  padding: 1.25rem 1.5rem;
+  border-radius: 16px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 800px) {
+  .hero-panel,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Game UI */
+.game-shell {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 0.75rem;
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.level-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 190px;
+  border: 3px solid transparent;
+  transition: transform 0.15s ease;
+}
+
+.level-card.open:hover { transform: translateY(-3px); border-color: #7ad7ff; }
+.level-card.locked { opacity: 0.72; background: #f2f5f7; }
+.level-card.passed { border-color: #2f9e6a; }
+
+.level-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.stars {
+  letter-spacing: 0.08em;
+  color: var(--star);
+  font-size: 1.1rem;
+}
+
+.play-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 0.75fr;
+  gap: 0.9rem;
+}
+
+.panel {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 0.9rem;
+}
+
+.panel h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.board-wrap {
+  position: relative;
+  width: 100%;
+  overflow: auto;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,209,102,0.2), transparent 35%),
+    linear-gradient(160deg, #0f4c6e, #168a8a);
+  padding: 0.75rem;
+}
+
+.level-still {
+  width: 100%;
+  min-height: 180px;
+}
+.level-still svg,
+.level-still img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.touch-pad { display: none; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.touch-pad {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+.touch-pad .btn {
+  min-width: 72px;
+  font-size: 1.2rem;
+}
+.puzzle-panel h3 { margin-top: 0; font-family: var(--font-display); }
+
+.block-palette {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.block-btn {
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  padding: 0.55rem 0.6rem;
+}
+
+.block-btn.move { background: #2f9e6a; }
+.block-btn.turn { background: #3aa0d8; }
+.block-btn.control { background: #8e6cc9; }
+.block-btn.stop { background: #d64545; }
+
+.program-list {
+  min-height: 220px;
+  max-height: 360px;
+  overflow: auto;
+  background: #f4fafb;
+  border: 2px dashed #bcd7e0;
+  border-radius: 14px;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.program-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #fff;
+  border-radius: 12px;
+  padding: 0.45rem 0.55rem;
+  border: 2px solid #d7e6ee;
+  cursor: grab;
+  user-select: none;
+}
+
+.program-item .label {
+  flex: 1;
+  font-weight: 700;
+}
+
+.program-item .icon-btn {
+  border: none;
+  background: #ffe5e5;
+  color: #9b1c1c;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.program-item.dragging { opacity: 0.5; }
+.program-item.drop-target { border-color: #1fa3a3; background: #e7f8f6; }
+
+.feedback-box {
+  margin-top: 0.75rem;
+  padding: 0.8rem;
+  border-radius: 12px;
+  background: #eef7ff;
+  color: #0b4f78;
+  font-weight: 600;
+  min-height: 52px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 30, 45, 0.55);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 1rem;
+}
+
+.modal {
+  width: min(420px, 100%);
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.modal h3 {
+  margin-top: 0;
+  font-family: var(--font-display);
+}
+
+.sound-toggle {
+  min-width: 48px;
+}
+
+@media (max-width: 900px) {
+  .play-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Teacher Dashboard */
+.dash-shell {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.stat-card .value {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  margin: 0.2rem 0;
+}
+
+.stat-card .label {
+  color: var(--ink-muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.chart-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.chart-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.bar-chart {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 48px;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.bar-track {
+  height: 12px;
+  background: #e4eef3;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-track > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2ec4b6, #ff8a3d);
+}
+
+.table-wrap {
+  overflow: auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+table.data th,
+table.data td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid #e6eef3;
+  text-align: left;
+}
+
+table.data th {
+  background: #f3fafb;
+  position: sticky;
+  top: 0;
+}
+
+table.data tr:hover td {
+  background: #f7fcfd;
+}
+
+table.data button.linkish {
+  border: none;
+  background: none;
+  color: #12708a;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.filters input,
+.filters select {
+  min-height: 44px;
+  border: 2px solid #d5e4ec;
+  border-radius: 12px;
+  padding: 0.45rem 0.7rem;
+  background: #fff;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.6rem;
+  margin: 0.8rem 0;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 30, 45, 0.55);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 1rem;
+}
+
+.modal {
+  width: min(420px, 100%);
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 800px) {
+  .charts { grid-template-columns: 1fr; }
+}
+
+  </style>
+</head>
+<body>
+<!-- HOME -->
+  <section data-view="home" class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🤖</div>
+        <div>
+          <h1>CODE QUEST</h1>
+          <p>ภารกิจนักคิด — เกมการศึกษาเพื่อทักษะการคิดเชิงคำนวณ</p>
+        </div>
+      </div>
+    </header>
+    <section class="card hero-panel">
+      <div>
+        <span class="badge">สำหรับนักเรียนชั้น ป.5</span>
+        <h2 style="font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0.6rem 0;">
+          ผจญภัยในโลกดิจิทัลกับ Robot นักสำรวจ
+        </h2>
+        <p class="muted">เข้าสู่ระบบแล้วเล่นเกมเรียงขั้นตอน 10 ด่าน (ภาพนิ่งแต่ละด่าน)</p>
+        <div class="row" style="margin-top: 1.2rem;">
+          <button class="btn btn-primary" type="button" onclick="navigateTo('login')">เข้าสู่ระบบนักเรียน</button>
+          <button class="btn btn-secondary" type="button" onclick="navigateTo('login')">สำหรับครู / วิจัย</button>
+        </div>
+        <div id="homeResumeBox" class="card-soft hidden" style="margin-top:1rem;">
+          <p id="homeResumeText" style="margin:0 0 0.75rem; font-weight:700;"></p>
+          <div class="row">
+            <button class="btn btn-success" type="button" onclick="continueStudentSession()">ทำต่อภารกิจ</button>
+            <button class="btn btn-secondary" type="button" onclick="logoutAndStayHome()">ออกจากระบบ / เริ่มใหม่</button>
+          </div>
+        </div>
+      </div>
+      <div class="robot-hero" role="img" aria-label="Robot นักสำรวจ"></div>
+    </section>
+    <p class="footer-note">เครื่องมือวิจัยในชั้นเรียน · เปิดไฟล์นี้ไฟล์เดียวก็ใช้งานได้ทั้งระบบ</p>
+  </section>
+
+  <!-- LOGIN -->
+  <section data-view="login" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🤖</div>
+        <div>
+          <h1>CODE QUEST</h1>
+          <p>เข้าสู่ระบบ</p>
+        </div>
+      </div>
+      <button class="btn btn-ghost" type="button" onclick="navigateTo('home')">หน้าแรก</button>
+    </header>
+    <div class="grid-2">
+      <section class="card">
+        <h2 style="margin-top:0; font-family: var(--font-display);">นักเรียน</h2>
+        <p class="muted">กรอกรหัสนักเรียน ชั้น และเลขที่ (ทดลอง: P001 / 5/1 / 1)</p>
+        <div id="loginResumeBox" class="alert alert-info hidden" style="margin-bottom:1rem;">
+          <p id="loginResumeText" style="margin:0 0 0.6rem;"></p>
+          <div class="row">
+            <button class="btn btn-success" type="button" onclick="continueStudentSession()">ทำต่อ</button>
+            <button class="btn btn-secondary" type="button" onclick="logoutAndStayHome()">ใช้บัญชีอื่น</button>
+          </div>
+        </div>
+        <div id="studentError" class="alert alert-error hidden" role="alert"></div>
+        <form id="studentForm">
+          <div class="field">
+            <label for="studentId">รหัสนักเรียน</label>
+            <input id="studentId" required autocomplete="username" placeholder="เช่น P001" />
+          </div>
+          <div class="field">
+            <label for="className">ชั้น</label>
+            <input id="className" required placeholder="เช่น 5/1" />
+          </div>
+          <div class="field">
+            <label for="number">เลขที่</label>
+            <input id="number" required inputmode="numeric" placeholder="เช่น 1" />
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="studentSubmit">เข้าสู่ระบบ</button>
+        </form>
+      </section>
+      <section class="card">
+        <h2 style="margin-top:0; font-family: var(--font-display);">ครู / ผู้วิจัย</h2>
+        <p class="muted">เข้าสู่ Dashboard เพื่อดูข้อมูลและ Export</p>
+        <div id="teacherError" class="alert alert-error hidden" role="alert"></div>
+        <form id="teacherForm">
+          <div class="field">
+            <label for="teacherPassword">รหัสผ่านครู</label>
+            <input id="teacherPassword" type="password" required placeholder="รหัสผ่าน" />
+          </div>
+          <button class="btn btn-secondary btn-block" type="submit">เข้า Dashboard</button>
+        </form>
+      </section>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section data-view="game" class="game-shell hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🤖</div>
+        <div>
+          <h1>CODE QUEST</h1>
+          <p id="hubStudent">Game Hub</p>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn-ghost sound-toggle" type="button" id="btnSound" aria-pressed="true">เสียง: เปิด</button>
+        <button class="btn btn-ghost" type="button" id="btnLogout">ออกจากระบบ</button>
+      </div>
+    </header>
+    <section id="hubView">
+      <div class="card" style="margin-bottom:1rem;">
+        <h2 style="margin:0; font-family:var(--font-display);">เลือกด่านภารกิจ</h2>
+        <p class="muted" style="margin:0.4rem 0 0;">แต่ละด่านมีภาพนิ่ง + บทเรียนสั้น ๆ แล้วเรียงขั้นตอน · ไม่ต้องกระโดดเก็บเหรียญ</p>
+        <div class="progress" style="margin-top:0.8rem;"><span id="hubProgress" style="width:0%"></span></div>
+        <div class="row" style="margin-top:0.6rem;">
+          <span class="badge" id="hubProgressText">0 / 10 ด่าน</span>
+          <span class="badge badge-warn hidden" id="postReadyBadge">ผ่านครบ 10 ด่านแล้ว</span>
+          <button class="btn btn-success hidden" type="button" id="btnGoPost">ดูผลสรุป</button>
+        </div>
+      </div>
+      <div class="hub-grid" id="levelGrid"></div>
+    </section>
+    <section id="playView" class="hidden">
+      <div class="card" style="margin-bottom:0.8rem;">
+        <div class="row">
+          <button class="btn btn-secondary" type="button" id="btnBackHub">← กลับ Hub</button>
+          <div class="spacer"></div>
+          <span class="badge" id="playLevelBadge">Level 1</span>
+          <span class="badge badge-ok" id="playSkillBadge">CT4</span>
+        </div>
+        <h2 id="playTitle" style="margin:0.5rem 0 0.2rem; font-family:var(--font-display);"></h2>
+        <p id="playObjective" class="muted" style="margin:0;"></p>
+        <p id="levelLesson" class="feedback-box" style="margin-top:0.6rem;"></p>
+      </div>
+      <div class="play-layout">
+        <div class="panel">
+          <h2>ภาพสถานการณ์</h2>
+          <div class="board-wrap">
+            <div id="levelStill" class="level-still" aria-label="ภาพนิ่งของด่าน"></div>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-success" type="button" id="btnRun">ตรวจลำดับ</button>
+            <button class="btn btn-secondary" type="button" id="btnReset">↺ สุ่มลำดับใหม่</button>
+            <button class="btn btn-secondary hidden" type="button" id="btnClear">ล้างคำสั่ง</button>
+          </div>
+          <div class="feedback-box" id="feedbackBox" role="status">ดูภาพนิ่ง แล้วเรียงขั้นตอนโปรแกรม</div>
+        </div>
+        <div class="panel puzzle-panel" id="puzzlePanel">
+          <h3 id="puzzleTitle">เรียงลำดับขั้นตอน</h3>
+          <p class="muted" style="margin-top:0;">คลิก ↑ ↓ หรือลาก เพื่อเรียงจากบนลงล่าง</p>
+          <div class="block-palette hidden" id="blockPalette"></div>
+          <div class="program-list" id="programList" aria-label="ลำดับขั้นตอน"></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- RESULT -->
+  <section data-view="result" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🤖</div>
+        <div>
+          <h1>ผลการพัฒนา</h1>
+          <p id="resultStudent">CODE QUEST</p>
+        </div>
+      </div>
+      <button class="btn btn-ghost" type="button" id="btnLogoutResult">ออกจากระบบ</button>
+    </header>
+    <section class="card center">
+      <div class="robot-hero" style="margin-bottom:1rem;" aria-hidden="true"></div>
+      <h2 style="font-family:var(--font-display); margin-top:0;">ภารกิจสำเร็จ!</h2>
+      <p id="encourage" class="muted">เก่งมากที่พยายามจนจบภารกิจ</p>
+    </section>
+    <section class="grid-2" style="margin-top:1rem;">
+      <div class="card center">
+        <div class="badge">ผ่านด่าน</div>
+        <p id="preScore" style="font-family:var(--font-display); font-size:2.4rem; margin:0.4rem 0;">– / 10</p>
+        <p class="muted" id="prePercent">ภารกิจภาพนิ่ง</p>
+      </div>
+      <div class="card center">
+        <div class="badge badge-ok">คะแนนเฉลี่ย</div>
+        <p style="font-family:var(--font-display); font-size:2.4rem; margin:0.4rem 0;" id="postScore">– / 100</p>
+        <p class="muted" id="postPercent">จากด่านที่ผ่าน</p>
+      </div>
+    </section>
+    <section class="card" style="margin-top:1rem;">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <div class="badge badge-warn">ดาวรวม</div>
+          <p id="diffScore" style="font-family:var(--font-display); font-size:2rem; margin:0.4rem 0;">0 / 30</p>
+        </div>
+        <div class="center">
+          <div class="badge">ครั้งที่ลอง</div>
+          <p style="font-family:var(--font-display); font-size:2rem; margin:0.4rem 0;" id="gameProgress">0</p>
+        </div>
+      </div>
+      <p class="muted" id="closingMsg">การพัฒนาของเธอมาจากการฝึกคิดและลองแก้ปัญหาด้วยตนเอง</p>
+      <div class="row" style="margin-top:1rem; justify-content:center;">
+        <button class="btn btn-secondary" type="button" onclick="navigateTo('game')">กลับไปเล่นด่าน</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section data-view="dashboard" class="dash-shell hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">📊</div>
+        <div>
+          <h1>Teacher Dashboard</h1>
+          <p>CODE QUEST · ข้อมูลวิจัยในชั้นเรียน</p>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn-ghost" type="button" id="btnExportCSV">Export CSV</button>
+        <button class="btn btn-ghost" type="button" id="btnExportJSON">Export JSON</button>
+        <button class="btn btn-ghost" type="button" id="btnLogoutDash">ออกจากระบบ</button>
+      </div>
+    </header>
+    <section class="stat-grid" id="statGrid"></section>
+    <section class="charts">
+      <div class="chart-card">
+        <h3>คะแนนเฉลี่ยแต่ละด่าน</h3>
+        <div class="bar-chart" id="chartPrePost"></div>
+      </div>
+      <div class="chart-card">
+        <h3>จำนวนผู้ผ่านแต่ละด่าน</h3>
+        <div class="bar-chart" id="chartLevels"></div>
+      </div>
+    </section>
+    <section class="filters">
+      <input id="searchInput" type="search" placeholder="ค้นหารหัส / ชื่อ" />
+      <select id="classFilter"><option value="">ทุกชั้น</option></select>
+      <select id="statusFilter">
+        <option value="">ทุกสถานะ</option>
+        <option value="NOT_STARTED">ยังไม่เริ่ม</option>
+        <option value="PLAYING">กำลังเล่น</option>
+        <option value="GAME_COMPLETED">ผ่านครบ 10 ด่าน</option>
+      </select>
+    </section>
+    <section class="table-wrap">
+      <table class="data" id="studentTable">
+        <thead>
+          <tr>
+            <th>นักเรียน</th><th>ชั้น</th><th>ด่านที่ผ่าน</th><th>คะแนนเฉลี่ย</th>
+            <th>ดาวรวม</th><th>ครั้งที่ลอง</th><th>สถานะ</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </section>
+
+  <div id="resultModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="modalTitle">ผ่านด่าน!</h3>
+      <p id="modalStars" class="stars">⭐⭐⭐</p>
+      <p id="modalScore"></p>
+      <p id="modalMsg" class="muted"></p>
+      <div class="row" style="justify-content:center; margin-top:1rem;">
+        <button class="btn btn-secondary" type="button" id="modalRetry">ลองอีกครั้ง</button>
+        <button class="btn btn-primary" type="button" id="modalNext">ด่านถัดไป</button>
+        <button class="btn btn-success hidden" type="button" id="modalHub">กลับ Hub</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="detailModal" class="modal-backdrop hidden" style="display:none;">
+    <div class="modal" style="width:min(720px,100%); text-align:left; max-height:90vh; overflow:auto;">
+      <div class="row">
+        <h3 id="detailTitle" style="margin:0;">รายละเอียด</h3>
+        <div class="spacer"></div>
+        <button class="btn btn-secondary" type="button" id="detailClose">ปิด</button>
+      </div>
+      <div class="detail-grid" id="detailStats"></div>
+      <div class="table-wrap" style="box-shadow:none;">
+        <table class="data" id="detailLevels">
+          <thead>
+            <tr>
+              <th>Level</th><th>Score</th><th>Stars</th><th>Attempts</th>
+              <th>Time</th><th>Errors</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading" class="loading-overlay hidden"><div class="loading-box">กำลังโหลด...</div></div>
+  <script>
+/**
+ * CODE QUEST: ภารกิจนักคิด — Central Configuration
+ * ตั้งค่าจุดเดียวสำหรับทั้งระบบ
+ */
+const CONFIG = {
+  gameName: 'CODE QUEST: ภารกิจนักคิด',
+  version: '1.1.1',
+  testVersion: 'CT-P5-v1',
+  grade: 'ป.5',
+
+  /** true = บังคับลำดับด่าน 1→10 ไม่แสดงเฉลยระหว่างเล่น */
+  RESEARCH_MODE: true,
+
+  /** true = ใช้ LocalStorage + นักเรียนจำลอง ไม่ส่ง Google Sheets */
+  DEMO_MODE: false,
+
+  /** ใส่ URL ของ Google Apps Script Web App หลัง Deploy */
+  GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbyqV47UajqwSEtQYodQPhnK2sGKXpS09jUItUCF_cQ9by_k4VwVME4PcUDI1vR7Bff4BA/exec',
+
+  teacherPassword: 'teacher2026',
+
+  storagePrefix: 'codequest_',
+  sessionKey: 'codequest_session',
+  queueKey: 'codequest_sync_queue',
+
+  statuses: {
+    NOT_STARTED: 'NOT_STARTED',
+    PRETEST_COMPLETED: 'PRETEST_COMPLETED',
+    PLAYING: 'PLAYING',
+    GAME_COMPLETED: 'GAME_COMPLETED',
+    POSTTEST_COMPLETED: 'POSTTEST_COMPLETED'
+  },
+
+  pages: {
+    home: 'home',
+    login: 'login',
+    pretest: 'pretest',
+    game: 'game',
+    posttest: 'posttest',
+    result: 'result',
+    dashboard: 'dashboard',
+    index: 'home'
+  },
+
+  /** ไฟล์แยก (โหมดเก่า) — SPA ใช้ hash แทน */
+  pageFiles: {
+    home: 'index.html',
+    login: 'login.html',
+    pretest: 'pretest.html',
+    game: 'game.html',
+    posttest: 'posttest.html',
+    result: 'result.html',
+    dashboard: 'dashboard.html'
+  },
+
+  ctSkills: {
+    CT1: { id: 'CT1', name: 'Decomposition', nameTh: 'การแยกส่วนประกอบ' },
+    CT2: { id: 'CT2', name: 'Pattern Recognition', nameTh: 'การหารูปแบบ' },
+    CT3: { id: 'CT3', name: 'Abstraction', nameTh: 'การคิดเชิงนามธรรม' },
+    CT4: { id: 'CT4', name: 'Algorithmic Thinking', nameTh: 'การคิดเชิงอัลกอริทึม' },
+    CT5: { id: 'CT5', name: 'Debugging', nameTh: 'การแก้จุดบกพร่อง' }
+  },
+
+  scoring: {
+    testTotal: 30,
+    levelMaxScore: 100
+  }
+};
+
+/** สถานะนักเรียน → หน้า/view ที่ต้องไปต่อ */
+function getRouteForStatus(status) {
+  const S = CONFIG.statuses;
+  switch (status) {
+    case S.GAME_COMPLETED:
+    case S.POSTTEST_COMPLETED:
+      return 'result';
+    case S.NOT_STARTED:
+    case S.PRETEST_COMPLETED:
+    case S.PLAYING:
+    default:
+      return 'game';
+  }
+}
+
+function generateEventId() {
+  return 'evt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+}
+
+function generateSessionId() {
+  return 'ses_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+}
+
+
+/**
+ * LocalStorage helpers + offline sync queue
+ */
+const AppUI = {
+  showLoading(show) {
+    const el = document.getElementById('loading');
+    if (el) el.classList.toggle('hidden', !show);
+  },
+  showAlert(id, message, type = 'error') {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = message;
+    el.className = 'alert alert-' + type;
+    el.classList.remove('hidden');
+  },
+  hideAlert(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  }
+};
+
+const Storage = {
+  key(name) {
+    return CONFIG.storagePrefix + name;
+  },
+
+  get(name, fallback = null) {
+    try {
+      const raw = localStorage.getItem(this.key(name));
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  },
+
+  set(name, value) {
+    localStorage.setItem(this.key(name), JSON.stringify(value));
+  },
+
+  remove(name) {
+    localStorage.removeItem(this.key(name));
+  },
+
+  getSession() {
+    return this.get('session', null);
+  },
+
+  setSession(session) {
+    this.set('session', session);
+  },
+
+  clearSession() {
+    this.remove('session');
+  },
+
+  getTeacherSession() {
+    return this.get('teacher_session', null);
+  },
+
+  setTeacherSession(data) {
+    this.set('teacher_session', data);
+  },
+
+  clearTeacherSession() {
+    this.remove('teacher_session');
+  },
+
+  /** Offline queue for GAS sync */
+  enqueue(event) {
+    const q = this.get('sync_queue', []);
+    q.push({ ...event, queuedAt: Date.now() });
+    this.set('sync_queue', q);
+  },
+
+  getQueue() {
+    return this.get('sync_queue', []);
+  },
+
+  setQueue(q) {
+    this.set('sync_queue', q);
+  }
+};
+
+
+/**
+ * SPA Router — รวมทุกหน้าเป็นโปรแกรมเดียว
+ */
+const Router = {
+  current: null,
+  _hooks: {},
+  _hashListening: false,
+
+  init() {
+    if (this._hashListening) return;
+    this._hashListening = true;
+    window.addEventListener('hashchange', () => this._fromHash());
+  },
+
+  on(view, fn) {
+    this._hooks[view] = fn;
+  },
+
+  go(view) {
+    if (!view) view = 'home';
+    view = this.normalize(view);
+    if (view === 'pretest' || view === 'posttest') view = 'game';
+    this.init();
+    // แสดงหน้าทันที แล้วค่อย sync hash (กัน hash เก่าพาไปข้อสอบ)
+    this._show(view);
+    const nextHash = '#' + view;
+    if (location.hash !== nextHash) {
+      history.replaceState(null, '', this._urlWithHash(view));
+    }
+  },
+
+  normalize(route) {
+    if (!route) return 'home';
+    const map = {
+      'index.html': 'home',
+      'login.html': 'login',
+      'pretest.html': 'pretest',
+      'game.html': 'game',
+      'posttest.html': 'posttest',
+      'result.html': 'result',
+      'dashboard.html': 'dashboard'
+    };
+    if (map[route]) return map[route];
+    return String(route).replace(/\.html$/, '').replace(/^#/, '');
+  },
+
+  _urlWithHash(view) {
+    const base = String(location.href).replace(/#.*$/, '');
+    return base + '#' + view;
+  },
+
+  _fromHash() {
+    const view = this.normalize((location.hash || '#home').slice(1) || 'home');
+    this._show(view);
+  },
+
+  _show(view) {
+    if (view === 'pretest' || view === 'posttest') view = 'game';
+    const mapped = view;
+    document.querySelectorAll('[data-view]').forEach((el) => {
+      el.classList.toggle('hidden', el.getAttribute('data-view') !== mapped);
+    });
+    this.current = view;
+    window.scrollTo(0, 0);
+    if (this._hooks[view]) {
+      try {
+        this._hooks[view]();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  },
+
+  /**
+   * เริ่มโปรแกรม — ใช้ defaultView เสมอ ไม่ตาม hash เก่า
+   */
+  start(defaultView) {
+    this.init();
+    this.go(defaultView || 'home');
+  }
+};
+
+/** navigate helper — SPA ใช้ Router, หน้าแยกไฟล์ใช้ location */
+function navigateTo(route) {
+  if (typeof Router !== 'undefined' && document.querySelector('[data-view]')) {
+    Router.go(route);
+    return;
+  }
+  const view = (typeof Router !== 'undefined')
+    ? Router.normalize(route)
+    : String(route).replace(/\.html$/, '');
+  const files = (typeof CONFIG !== 'undefined' && CONFIG.pageFiles) ? CONFIG.pageFiles : {};
+  const file = files[view] || (view + '.html');
+  window.location.href = file;
+}
+
+
+/**
+ * Demo Mode — simulated students & in-memory DB via LocalStorage
+ */
+const DemoDB = {
+  ensure() {
+    if (!Storage.get('db_students')) {
+      Storage.set('db_students', [
+        { student_id: 'P001', name: 'เด็กชายตัวอย่าง หนึ่ง', class: '5/1', number: '1', status: 'NOT_STARTED' },
+        { student_id: 'P002', name: 'เด็กหญิงตัวอย่าง สอง', class: '5/1', number: '2', status: 'NOT_STARTED' },
+        { student_id: 'P003', name: 'เด็กชายตัวอย่าง สาม', class: '5/2', number: '1', status: 'NOT_STARTED' }
+      ]);
+    }
+    if (!Storage.get('db_pretest')) Storage.set('db_pretest', []);
+    if (!Storage.get('db_posttest')) Storage.set('db_posttest', []);
+    if (!Storage.get('db_game')) Storage.set('db_game', []);
+    if (!Storage.get('db_summary')) Storage.set('db_summary', {});
+    if (!Storage.get('db_events')) Storage.set('db_events', {});
+  },
+
+  isDuplicate(eventId) {
+    const events = Storage.get('db_events', {});
+    if (events[eventId]) return true;
+    events[eventId] = Date.now();
+    Storage.set('db_events', events);
+    return false;
+  },
+
+  getStudent(studentId) {
+    this.ensure();
+    return Storage.get('db_students', []).find(
+      (s) => s.student_id.toUpperCase() === String(studentId).toUpperCase()
+    ) || null;
+  },
+
+  updateStudent(studentId, patch) {
+    const list = Storage.get('db_students', []);
+    const i = list.findIndex((s) => s.student_id === studentId);
+    if (i >= 0) {
+      list[i] = { ...list[i], ...patch };
+      Storage.set('db_students', list);
+    }
+    return list[i] || null;
+  },
+
+  getUnlockedLevel(studentId) {
+    const games = Storage.get('db_game', []).filter(
+      (g) => g.studentId === studentId && g.success
+    );
+    const maxPassed = games.reduce((m, g) => Math.max(m, g.level), 0);
+    if (maxPassed >= 10) return 10;
+    return maxPassed + 1;
+  },
+
+  getCompletedLevels(studentId) {
+    const games = Storage.get('db_game', []).filter(
+      (g) => g.studentId === studentId && g.success
+    );
+    const passed = new Set(games.map((g) => g.level));
+    return passed.size;
+  },
+
+  upsertSummary(studentId, patch) {
+    const all = Storage.get('db_summary', {});
+    const student = this.getStudent(studentId);
+    all[studentId] = {
+      student_id: studentId,
+      name: student?.name || '',
+      class: student?.class || '',
+      pre_score: null,
+      post_score: null,
+      difference: null,
+      pre_percent: null,
+      post_percent: null,
+      completed_levels: 0,
+      ...(all[studentId] || {}),
+      ...patch
+    };
+    Storage.set('db_summary', all);
+    return all[studentId];
+  }
+};
+
+const DemoAPI = {
+  handle(action, payload) {
+    DemoDB.ensure();
+    switch (action) {
+      case 'getStudent':
+        return this.getStudent(payload);
+      case 'savePretest':
+        return this.savePretest(payload);
+      case 'saveGameProgress':
+        return this.saveGameProgress(payload);
+      case 'savePosttest':
+        return this.savePosttest(payload);
+      case 'getStudentResult':
+        return this.getStudentResult(payload);
+      case 'getDashboard':
+        return this.getDashboard();
+      case 'getStudentList':
+        return this.getStudentList();
+      case 'getStudentDetail':
+        return this.getStudentDetail(payload);
+      case 'exportData':
+        return this.exportData(payload);
+      default:
+        return { ok: false, message: 'Unknown action: ' + action };
+    }
+  },
+
+  getStudent({ studentId, className, number }) {
+    const student = DemoDB.getStudent(studentId);
+    if (!student) {
+      return { ok: false, message: 'ไม่พบข้อมูลนักเรียน กรุณาตรวจสอบรหัสอีกครั้ง' };
+    }
+    if (className && student.class !== className) {
+      return { ok: false, message: 'ชั้นเรียนไม่ตรงกับข้อมูล กรุณาตรวจสอบอีกครั้ง' };
+    }
+    if (number && String(student.number) !== String(number)) {
+      return { ok: false, message: 'เลขที่ไม่ตรงกับข้อมูล กรุณาตรวจสอบอีกครั้ง' };
+    }
+    const unlocked = DemoDB.getUnlockedLevel(student.student_id);
+    const summary = Storage.get('db_summary', {})[student.student_id] || null;
+    return {
+      ok: true,
+      student: { ...student },
+      unlockedLevel: unlocked,
+      summary
+    };
+  },
+
+  savePretest(data) {
+    if (data.eventId && DemoDB.isDuplicate(data.eventId)) {
+      return { ok: true, duplicate: true, score: data.score };
+    }
+    const student = DemoDB.getStudent(data.studentId);
+    if (!student) return { ok: false, message: 'ไม่พบนักเรียน' };
+    if (student.status !== 'NOT_STARTED' && CONFIG.RESEARCH_MODE) {
+      return { ok: false, message: 'ส่ง Pre-test ไปแล้ว ไม่สามารถส่งซ้ำได้' };
+    }
+
+    const score = gradeAnswers(data.answers);
+    const row = {
+      timestamp: new Date().toISOString(),
+      student_id: data.studentId,
+      ...Object.fromEntries(
+        Array.from({ length: 30 }, (_, i) => ['q' + (i + 1), data.answers[i + 1] || ''])
+      ),
+      score,
+      duration: data.duration || 0,
+      event_id: data.eventId
+    };
+    const list = Storage.get('db_pretest', []);
+    list.push(row);
+    Storage.set('db_pretest', list);
+
+    DemoDB.updateStudent(data.studentId, { status: 'PRETEST_COMPLETED' });
+    DemoDB.upsertSummary(data.studentId, {
+      pre_score: score,
+      pre_percent: Math.round((score / 30) * 100)
+    });
+
+    return { ok: true, score, status: 'PRETEST_COMPLETED' };
+  },
+
+  saveGameProgress(data) {
+    if (data.eventId && DemoDB.isDuplicate(data.eventId)) {
+      return { ok: true, duplicate: true };
+    }
+    const list = Storage.get('db_game', []);
+    list.push({
+      timestamp: new Date().toISOString(),
+      studentId: data.studentId,
+      level: data.level,
+      attempt: data.attempt,
+      duration: data.duration,
+      commandsUsed: data.commandsUsed,
+      success: data.success,
+      score: data.score,
+      stars: data.stars,
+      errors: data.errors,
+      commands: data.commands || '',
+      event_id: data.eventId
+    });
+    Storage.set('db_game', list);
+
+    const unlocked = DemoDB.getUnlockedLevel(data.studentId);
+    const completed = DemoDB.getCompletedLevels(data.studentId);
+    let status = 'PLAYING';
+    if (completed >= 10) status = 'GAME_COMPLETED';
+    else if (completed > 0 || data.success) status = 'PLAYING';
+
+    DemoDB.updateStudent(data.studentId, { status });
+    DemoDB.upsertSummary(data.studentId, { completed_levels: completed });
+
+    return {
+      ok: true,
+      unlockedLevel: unlocked,
+      status,
+      completedLevels: completed
+    };
+  },
+
+  savePosttest(data) {
+    if (data.eventId && DemoDB.isDuplicate(data.eventId)) {
+      return { ok: true, duplicate: true, score: data.score };
+    }
+    const student = DemoDB.getStudent(data.studentId);
+    if (!student) return { ok: false, message: 'ไม่พบนักเรียน' };
+    if (student.status === 'POSTTEST_COMPLETED' && CONFIG.RESEARCH_MODE) {
+      return { ok: false, message: 'ส่ง Post-test ไปแล้ว ไม่สามารถส่งซ้ำได้' };
+    }
+    if (CONFIG.RESEARCH_MODE && student.status !== 'GAME_COMPLETED') {
+      return { ok: false, message: 'ต้องผ่านเกมครบ 10 ด่านก่อนทำ Post-test' };
+    }
+
+    const score = gradeAnswers(data.answers);
+    const row = {
+      timestamp: new Date().toISOString(),
+      student_id: data.studentId,
+      ...Object.fromEntries(
+        Array.from({ length: 30 }, (_, i) => ['q' + (i + 1), data.answers[i + 1] || ''])
+      ),
+      score,
+      duration: data.duration || 0,
+      event_id: data.eventId
+    };
+    const list = Storage.get('db_posttest', []);
+    list.push(row);
+    Storage.set('db_posttest', list);
+
+    const summary = Storage.get('db_summary', {})[data.studentId] || {};
+    const pre = summary.pre_score ?? 0;
+    const diff = score - pre;
+
+    DemoDB.updateStudent(data.studentId, { status: 'POSTTEST_COMPLETED' });
+    DemoDB.upsertSummary(data.studentId, {
+      post_score: score,
+      post_percent: Math.round((score / 30) * 100),
+      difference: diff,
+      completed_levels: 10
+    });
+
+    return { ok: true, score, status: 'POSTTEST_COMPLETED', difference: diff };
+  },
+
+  getStudentResult({ studentId }) {
+    const student = DemoDB.getStudent(studentId);
+    const summary = Storage.get('db_summary', {})[studentId] || null;
+    const games = Storage.get('db_game', []).filter((g) => g.studentId === studentId);
+    return { ok: true, student, summary, games };
+  },
+
+  getDashboard() {
+    const students = Storage.get('db_students', []);
+    const pretest = Storage.get('db_pretest', []);
+    const posttest = Storage.get('db_posttest', []);
+    const games = Storage.get('db_game', []);
+    const summary = Storage.get('db_summary', {});
+
+    const preDone = students.filter((s) =>
+      ['PRETEST_COMPLETED', 'PLAYING', 'GAME_COMPLETED', 'POSTTEST_COMPLETED'].includes(s.status)
+    ).length;
+    const playing = students.filter((s) =>
+      ['PLAYING', 'GAME_COMPLETED', 'POSTTEST_COMPLETED'].includes(s.status)
+    ).length;
+    const gameDone = students.filter((s) =>
+      ['GAME_COMPLETED', 'POSTTEST_COMPLETED'].includes(s.status)
+    ).length;
+    const postDone = students.filter((s) => s.status === 'POSTTEST_COMPLETED').length;
+
+    const preScores = Object.values(summary).map((s) => s.pre_score).filter((n) => n != null);
+    const postScores = Object.values(summary).map((s) => s.post_score).filter((n) => n != null);
+    const avg = (arr) => (arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0);
+
+    const levelStats = {};
+    for (let L = 1; L <= 10; L++) {
+      const rows = games.filter((g) => g.level === L && g.success);
+      levelStats[L] = {
+        clearCount: new Set(rows.map((r) => r.studentId)).size,
+        avgScore: avg(rows.map((r) => r.score)),
+        avgAttempts: avg(
+          students.map((s) => games.filter((g) => g.studentId === s.student_id && g.level === L).length)
+            .filter((n) => n > 0)
+        )
+      };
+    }
+
+    return {
+      ok: true,
+      overview: {
+        totalStudents: students.length,
+        pretestCount: preDone,
+        playingCount: playing,
+        gameCompletedCount: gameDone,
+        posttestCount: postDone,
+        avgPre: Math.round(avg(preScores) * 10) / 10,
+        avgPost: Math.round(avg(postScores) * 10) / 10,
+        avgDiff: Math.round((avg(postScores) - avg(preScores)) * 10) / 10
+      },
+      students: students.map((s) => ({
+        ...s,
+        ...(summary[s.student_id] || {})
+      })),
+      levelStats,
+      pretest,
+      posttest,
+      games
+    };
+  },
+
+  getStudentList() {
+    return this.getDashboard();
+  },
+
+  getStudentDetail({ studentId }) {
+    const student = DemoDB.getStudent(studentId);
+    const summary = Storage.get('db_summary', {})[studentId] || {};
+    const games = Storage.get('db_game', []).filter((g) => g.studentId === studentId);
+    const levelBest = {};
+    for (let L = 1; L <= 10; L++) {
+      const attempts = games.filter((g) => g.level === L);
+      const best = attempts.filter((g) => g.success).sort((a, b) => b.score - a.score)[0];
+      levelBest[L] = {
+        attempts: attempts.length,
+        best: best || null,
+        status: best ? 'passed' : attempts.length ? 'tried' : 'locked'
+      };
+    }
+    return { ok: true, student, summary, games, levelBest };
+  },
+
+  exportData({ format }) {
+    const dash = this.getDashboard();
+    return {
+      ok: true,
+      format: format || 'json',
+      data: {
+        exportedAt: new Date().toISOString(),
+        students: dash.students,
+        pretest: dash.pretest,
+        posttest: dash.posttest,
+        games: dash.games,
+        overview: dash.overview
+      }
+    };
+  }
+};
+
+/** Grade using AnswerKey (demo / local only) */
+function gradeAnswers(answersMap) {
+  if (typeof ANSWER_KEY === 'undefined') return 0;
+  let score = 0;
+  for (let i = 1; i <= 30; i++) {
+    if (answersMap[i] && answersMap[i] === ANSWER_KEY[i]) score++;
+  }
+  return score;
+}
+
+
+/**
+ * API layer — DEMO_MODE uses LocalStorage; production uses Google Apps Script
+ */
+const API = {
+  async request(action, payload = {}) {
+    if (CONFIG.DEMO_MODE) {
+      return DemoAPI.handle(action, payload);
+    }
+
+    if (!CONFIG.GAS_WEB_APP_URL) {
+      throw new Error('ยังไม่ได้ตั้งค่า GAS_WEB_APP_URL ใน config.js');
+    }
+
+    const body = {
+      action,
+      payload,
+      eventId: payload.eventId || generateEventId(),
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      const res = await fetch(CONFIG.GAS_WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      // ไม่ ok = error ทางธุรกิจ (เช่น ไม่พบนักเรียน) — ส่งกลับให้ UI จัดการ
+      if (!data.ok) return data;
+      return data;
+    } catch (err) {
+      Storage.enqueue({ action, payload: body });
+      if (location.protocol === 'file:') {
+        throw new Error(
+          'เชื่อมต่อ Google Sheets ไม่สำเร็จ (เปิดจากไฟล์ท้องถิ่น) — ตรวจสอบเน็ต หรือตั้ง DEMO_MODE: true เพื่อทดลองออฟไลน์'
+        );
+      }
+      throw new Error('การเชื่อมต่อขัดข้อง กำลังพยายามบันทึกข้อมูลอีกครั้ง');
+    }
+  },
+
+  getStudent(studentId, className, number) {
+    return this.request('getStudent', { studentId, className, number });
+  },
+
+  savePretest(data) {
+    return this.request('savePretest', data);
+  },
+
+  saveGameProgress(data) {
+    return this.request('saveGameProgress', data);
+  },
+
+  savePosttest(data) {
+    return this.request('savePosttest', data);
+  },
+
+  getStudentResult(studentId) {
+    return this.request('getStudentResult', { studentId });
+  },
+
+  getDashboard() {
+    return this.request('getDashboard', {});
+  },
+
+  getStudentList() {
+    return this.request('getStudentList', {});
+  },
+
+  getStudentDetail(studentId) {
+    return this.request('getStudentDetail', { studentId });
+  },
+
+  exportData(format) {
+    return this.request('exportData', { format });
+  },
+
+  async flushQueue() {
+    if (CONFIG.DEMO_MODE || !navigator.onLine) return;
+    const q = Storage.getQueue();
+    if (!q.length) return;
+    const remaining = [];
+    for (const item of q) {
+      try {
+        await this.request(item.action, item.payload);
+      } catch {
+        remaining.push(item);
+      }
+    }
+    Storage.setQueue(remaining);
+  }
+};
+
+window.addEventListener('online', () => {
+  API.flushQueue().catch(() => {});
+});
+
+
+/**
+ * Auth & flow guard
+ */
+const Auth = {
+  getSession() {
+    return Storage.getSession();
+  },
+
+  requireStudent() {
+    const session = this.getSession();
+    if (!session || session.role !== 'student') {
+      navigateTo('login');
+      return null;
+    }
+    return session;
+  },
+
+  requireTeacher() {
+    const session = Storage.getTeacherSession();
+    if (!session || session.role !== 'teacher') {
+      navigateTo('login');
+      return null;
+    }
+    return session;
+  },
+
+  async loginStudent(studentId, className, number) {
+    const res = await API.getStudent(studentId.trim(), className.trim(), number.trim());
+    if (!res.ok) return res;
+
+    const session = {
+      role: 'student',
+      studentId: res.student.student_id,
+      name: res.student.name,
+      class: className.trim() || res.student.class,
+      number: res.student.number,
+      status: res.student.status,
+      unlockedLevel: res.unlockedLevel || 1,
+      sessionId: generateSessionId(),
+      loginAt: new Date().toISOString()
+    };
+    Storage.setSession(session);
+    return { ok: true, session, route: getRouteForStatus(session.status) };
+  },
+
+  loginTeacher(password) {
+    if (password !== CONFIG.teacherPassword) {
+      return { ok: false, message: 'รหัสผ่านครูไม่ถูกต้อง' };
+    }
+    const session = {
+      role: 'teacher',
+      loginAt: new Date().toISOString(),
+      sessionId: generateSessionId()
+    };
+    Storage.setTeacherSession(session);
+    return { ok: true, session };
+  },
+
+  logout() {
+    Storage.clearSession();
+  },
+
+  logoutTeacher() {
+    Storage.clearTeacherSession();
+  },
+
+  updateSession(patch) {
+    const s = this.getSession();
+    if (!s) return null;
+    const next = { ...s, ...patch };
+    Storage.setSession(next);
+    return next;
+  },
+
+  /**
+   * Enforce research flow
+   * page: 'game' | 'result'  (ไม่มี Pre-test / Post-test)
+   */
+  guardPage(page) {
+    const session = this.requireStudent();
+    if (!session) return false;
+    if (page === 'pretest' || page === 'posttest') {
+      navigateTo(getRouteForStatus(session.status));
+      return false;
+    }
+    if (!CONFIG.RESEARCH_MODE) return true;
+
+    const S = CONFIG.statuses;
+    const status = session.status;
+    const allowed = {
+      game: [S.NOT_STARTED, S.PRETEST_COMPLETED, S.PLAYING, S.GAME_COMPLETED, S.POSTTEST_COMPLETED],
+      result: [S.GAME_COMPLETED, S.POSTTEST_COMPLETED]
+    };
+
+    if (!allowed[page] || !allowed[page].includes(status)) {
+      navigateTo(getRouteForStatus(status));
+      return false;
+    }
+    return true;
+  }
+};
+
+
+/**
+ * Login — ใช้ได้ทั้ง SPA และหน้าแยก
+ */
+function bindLoginForms() {
+  const studentForm = document.getElementById('studentForm');
+  const teacherForm = document.getElementById('teacherForm');
+  if (!studentForm || studentForm.dataset.bound) return;
+  studentForm.dataset.bound = '1';
+
+  studentForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    AppUI.hideAlert('studentError');
+    const studentId = document.getElementById('studentId').value;
+    const className = document.getElementById('className').value;
+    const number = document.getElementById('number').value;
+    const btn = document.getElementById('studentSubmit');
+    btn.disabled = true;
+    AppUI.showLoading(true);
+    try {
+      const res = await Auth.loginStudent(studentId, className, number);
+      if (!res.ok) {
+        AppUI.showAlert('studentError', res.message || 'ไม่พบข้อมูลนักเรียน กรุณาตรวจสอบรหัสอีกครั้ง');
+        return;
+      }
+      navigateTo(res.route);
+    } catch (err) {
+      AppUI.showAlert('studentError', err.message || 'เกิดข้อผิดพลาด');
+    } finally {
+      btn.disabled = false;
+      AppUI.showLoading(false);
+    }
+  });
+
+  teacherForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    AppUI.hideAlert('teacherError');
+    const password = document.getElementById('teacherPassword').value;
+    const res = Auth.loginTeacher(password);
+    if (!res.ok) {
+      AppUI.showAlert('teacherError', res.message);
+      return;
+    }
+    navigateTo('dashboard');
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // หน้าแยก: ไม่บังคับข้ามไปข้อสอบ — ให้ล็อกอินเอง
+  bindLoginForms();
+});
+
+
+/**
+ * 10 ด่านภาพนิ่ง — เน้นเนื้อหาการคิดเชิงคำนวณ ไม่เน้นกระโดดเก็บของ
+ * ภาพ: getLevelArt(id) ใน level-art.js
+ * เหรียญ/ประตูอยู่ระดับพื้นทั้งหมด
+ */
+const LEVELS = [
+  {
+    id: 1, name: 'เริ่มต้นทำงานทีละขั้น', skills: ['CT4'],
+    difficulty: 'ง่ายมาก',
+    lesson: 'โปรแกรมทำงานทีละคำสั่ง จากบนลงล่าง อย่าข้ามขั้น',
+    objective: 'ดูภาพ แล้วเรียง 3 ขั้นตอนให้ถูกลำดับ',
+    world: ['S....C...........D....', '######################'],
+    puzzle: {
+      title: 'เรียงลำดับ: เริ่มโปรแกรม',
+      hint: 'เริ่มก่อน แล้วค่อยเดิน แล้วค่อยเปิดประตู',
+      steps: [
+        { id: 'start', text: 'เริ่มโปรแกรม' },
+        { id: 'walk', text: 'เดินไปที่ประตู' },
+        { id: 'open', text: 'เปิดประตู' }
+      ],
+      correct: ['start', 'walk', 'open']
+    }
+  },
+  {
+    id: 2, name: 'วางแผนก่อนลงมือ', skills: ['CT4'],
+    difficulty: 'ง่าย',
+    lesson: 'นักเขียนโปรแกรมคิดลำดับก่อน แล้วค่อยทำให้หุ่นทำตาม',
+    objective: 'เรียงขั้นตอนการวางแผนให้หุ่นไปถึงประตู',
+    world: ['S....C....C......D....', '######################'],
+    puzzle: {
+      title: 'เรียงลำดับ: วางแผน',
+      hint: 'คิดก่อน ทำทีหลัง',
+      steps: [
+        { id: 'plan', text: 'ดูเป้าหมายว่าต้องไปประตู' },
+        { id: 'do', text: 'เดินตามแผน' },
+        { id: 'check', text: 'ตรวจว่าถึงประตูแล้ว' }
+      ],
+      correct: ['plan', 'do', 'check']
+    }
+  },
+  {
+    id: 3, name: 'แยกงานเป็นขั้นย่อย', skills: ['CT1'],
+    difficulty: 'ง่าย',
+    lesson: 'งานใหญ่ให้แยกเป็นงานเล็ก ๆ แล้วทำทีละชิ้น',
+    objective: 'เรียงการแยกภารกิจเก็บดาว แล้วไปประตู',
+    world: ['S..C..C..C.........D..', '######################'],
+    puzzle: {
+      title: 'เรียงลำดับ: แยกงาน',
+      hint: 'เก็บของทีละชิ้น ครบแล้วค่อยไปประตู',
+      steps: [
+        { id: 'split', text: 'แยกงาน: เก็บดาว → ไปประตู' },
+        { id: 'pick', text: 'เก็บดาวทีละดวง' },
+        { id: 'go', text: 'เมื่อครบแล้วไปประตู' }
+      ],
+      correct: ['split', 'pick', 'go']
+    }
+  },
+  {
+    id: 4, name: 'หารูปแบบที่ซ้ำ', skills: ['CT2'],
+    difficulty: 'ง่าย',
+    lesson: 'ถ้าเจอของซ้ำ ๆ ใช้ขั้นตอนเดิมซ้ำได้ ไม่ต้องคิดใหม่ทุกครั้ง',
+    objective: 'เรียงขั้นตอนเมื่อเห็นดาวเรียงซ้ำกัน',
+    world: ['S..C..C..C..C......D..', '######################'],
+    puzzle: {
+      title: 'เรียงลำดับ: หารูปแบบ',
+      hint: 'เห็นซ้ำแล้วใช้วิธีเดิม',
+      steps: [
+        { id: 'see', text: 'สังเกตว่าดาววางซ้ำเป็นชุด' },
+        { id: 'same', text: 'ใช้ขั้นตอนเดิม: เดินแล้วเก็บ' },
+        { id: 'end', text: 'ทำจนครบแล้วไปประตู' }
+      ],
+      correct: ['see', 'same', 'end']
+    }
+  },
+  {
+    id: 5, name: 'เลือกแต่ข้อมูลที่จำเป็น', skills: ['CT3'],
+    difficulty: 'ง่าย',
+    lesson: 'ของตกแต่งที่ไม่ขวางทาง ไม่ต้องใส่ในโปรแกรม',
+    objective: 'เรียงขั้นการคัดเฉพาะสิ่งที่สำคัญ',
+    world: ['S....C.............D..', '######################'],
+    puzzle: {
+      title: 'เรียงลำดับ: คัดข้อมูล',
+      hint: 'ไม่ต้องสนใจสีหรือของตกแต่ง',
+      steps: [
+        { id: 'skip', text: 'ละเลยของตกแต่งที่ไม่สำคัญ' },
+        { id: 'need', text: 'ดูเฉพาะหุ่น ทางเดิน และประตู' },
+        { id: 'go', text: 'เดินไปประตูตามทางที่จำเป็น' }
+      ],
+      correct: ['skip', 'need', 'go']
+    }
+  },
+  {
+    id: 6, name: 'ใช้การทำซ้ำ', skills: ['CT2', 'CT4'],
+    difficulty: 'ง่าย+',
+    lesson: 'งานซ้ำหลายรอบ ใช้ “ทำซ้ำ” แทนการเขียนยาว',
+    objective: 'เรียงขั้นตอนแบบทำซ้ำ 3 รอบ',
+    world: ['S..C..C..C..........D.', '######################'],
+    puzzle: {
+      title: 'เรียงลำดับ: ทำซ้ำ',
+      hint: 'กำหนดขั้นย่อยก่อน แล้วทำซ้ำ',
+      steps: [
+        { id: 'def', text: 'กำหนดขั้นย่อย: เดินแล้วเก็บดาว' },
+        { id: 'rep', text: 'ทำซ้ำขั้นย่อย 3 รอบ' },
+        { id: 'end', text: 'ครบแล้วไปประตู' }
+      ],
+      correct: ['def', 'rep', 'end']
+    }
+  },
+  {
+    id: 7, name: 'ถ้า...แล้ว...', skills: ['CT4'],
+    difficulty: 'ง่าย+',
+    lesson: 'เจอทางเลือก ให้ตรวจก่อน แล้วค่อยตัดสินใจ',
+    objective: 'เรียงขั้นตอนเงื่อนไขแบบง่าย',
+    world: ['S.........C........D..', '######################'],
+    puzzle: {
+      title: 'เรียงลำดับ: เงื่อนไข',
+      hint: 'ถามก่อน แล้วค่อยเลือกทำ',
+      steps: [
+        { id: 'ask', text: 'ถามว่าด้านหน้าโล่งหรือไม่' },
+        { id: 'yes', text: 'ถ้าโล่ง → เดินหน้า' },
+        { id: 'door', text: 'ถึงประตูแล้วเปิด' }
+      ],
+      correct: ['ask', 'yes', 'door']
+    }
+  },
+  {
+    id: 8, name: 'หาข้อผิดพลาด', skills: ['CT5'],
+    difficulty: 'ง่าย+',
+    lesson: 'ลำดับผิดทำให้โปรแกรมทำงานไม่สำเร็จ ต้องตรวจแล้วแก้',
+    objective: 'ย้ายขั้นตอนที่สลับกัน ให้ถูกจากบนลงล่าง',
+    world: ['S....C..............D.', '######################'],
+    buggyOrder: true,
+    puzzle: {
+      title: 'แก้บั๊ก: ลำดับนี้ผิด',
+      hint: 'เริ่มโปรแกรมต้องอยู่บนสุด',
+      steps: [
+        { id: 'open', text: 'เปิดประตูก่อนเดิน' },
+        { id: 'walk', text: 'เดินไปหาประตู' },
+        { id: 'start', text: 'เริ่มโปรแกรม' }
+      ],
+      correct: ['start', 'walk', 'open']
+    }
+  },
+  {
+    id: 9, name: 'รวมหลายขั้น', skills: ['CT1', 'CT4'],
+    difficulty: 'ปานกลาง',
+    lesson: 'งานหลายอย่าง ให้เรียงเป็นลำดับชัดเจน ทีละอย่าง',
+    objective: 'เรียง 4 ขั้นตามภาพสถานการณ์',
+    world: ['S..C....C...........D.', '######################'],
+    puzzle: {
+      title: 'เรียงลำดับ: หลายขั้น',
+      hint: 'วางแผน → เก็บของ → เดิน → เปิดประตู',
+      steps: [
+        { id: 'plan', text: 'วางแผนก่อน' },
+        { id: 'pick', text: 'เก็บดาวให้ครบ' },
+        { id: 'walk', text: 'เดินไปประตู' },
+        { id: 'open', text: 'เปิดประตู' }
+      ],
+      correct: ['plan', 'pick', 'walk', 'open']
+    }
+  },
+  {
+    id: 10, name: 'สรุปนักคิด', skills: ['CT1', 'CT2', 'CT3', 'CT4', 'CT5'],
+    difficulty: 'ปานกลาง',
+    lesson: 'นักคิดเชิงคำนวณ: แยกงาน หารูปแบบ ตัดของไม่จำเป็น เรียงขั้น แล้วตรวจ',
+    objective: 'เรียง 4 ขั้นสรุปสิ่งที่เรียนมา',
+    world: ['S..C..C..C..........D.', '######################'],
+    puzzle: {
+      title: 'เรียงลำดับ: สรุปบทเรียน',
+      hint: 'แยกงานก่อน แล้วหารูปแบบ เลือกแต่สิ่งจำเป็น แล้วตรวจก่อนจบ',
+      steps: [
+        { id: 'split', text: 'แยกงานใหญ่เป็นขั้นย่อย' },
+        { id: 'pattern', text: 'ใช้รูปแบบซ้ำถ้าเจอของคล้ายกัน' },
+        { id: 'focus', text: 'เลือกเฉพาะข้อมูลที่จำเป็น' },
+        { id: 'test', text: 'ตรวจลำดับอีกครั้งแล้วเปิดประตู' }
+      ],
+      correct: ['split', 'pattern', 'focus', 'test']
+    }
+  }
+];
+
+function getLevel(id) {
+  return LEVELS.find((l) => l.id === Number(id));
+}
+
+const BLOCK_META = {
+  MOVE_FORWARD: { label: 'เดินหน้า', cls: 'move' },
+  MOVE_BACKWARD: { label: 'ถอยหลัง', cls: 'move' },
+  TURN_LEFT: { label: 'เลี้ยวซ้าย', cls: 'turn' },
+  TURN_RIGHT: { label: 'เลี้ยวขวา', cls: 'turn' },
+  REPEAT: { label: 'ทำซ้ำ', cls: 'control' },
+  IF_OBSTACLE_RIGHT: { label: 'ถ้าติด → เลี้ยว', cls: 'control' },
+  IF_CLEAR_FORWARD: { label: 'ถ้าโล่ง → เดิน', cls: 'control' },
+  STOP: { label: 'หยุด', cls: 'stop' }
+};
+
+
+/**
+ * ภาพนิ่งแต่ละด่าน — ทุกอย่างอยู่ระดับพื้น เน้นบทเรียน ไม่ต้องกระโดดเก็บเหรียญ
+ */
+function lvHash(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) - h) + s.charCodeAt(i) | 0;
+  return h;
+}
+function stillScene(title, inner) {
+  const gid = 'lv' + Math.abs(lvHash(title));
+  return `<svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${title}">
+    <defs>
+      <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0b4f78"/>
+        <stop offset="100%" stop-color="#1fa3a3"/>
+      </linearGradient>
+    </defs>
+    <rect width="640" height="280" rx="18" fill="url(#${gid})"/>
+    <rect x="0" y="232" width="640" height="48" fill="#2d6a4f"/>
+    <rect x="0" y="224" width="640" height="10" fill="#40916c"/>
+    <text x="24" y="36" fill="#fff" font-size="18" font-family="Sarabun, sans-serif" font-weight="700">${title}</text>
+    ${inner.join('')}
+  </svg>`;
+}
+function stillBot(x, y) {
+  return `<g transform="translate(${x},${y})">
+    <rect x="0" y="0" width="44" height="44" rx="12" fill="#7ad7ff"/>
+    <circle cx="14" cy="16" r="5" fill="#123047"/>
+    <circle cx="30" cy="16" r="5" fill="#123047"/>
+    <rect x="10" y="28" width="24" height="7" rx="3" fill="#ff8a3d"/>
+  </g>`;
+}
+function stillDoor(x, y) {
+  return `<g transform="translate(${x},${y})">
+    <rect width="46" height="70" rx="8" fill="#ffd166"/>
+    <rect x="8" y="12" width="30" height="46" rx="4" fill="#0b4f78"/>
+    <circle cx="34" cy="38" r="4" fill="#ffd166"/>
+  </g>`;
+}
+function stillCoin(x, y) {
+  return `<g transform="translate(${x},${y})">
+    <circle cx="14" cy="14" r="14" fill="#ffd166"/>
+    <text x="14" y="19" text-anchor="middle" font-size="13" font-weight="700" fill="#7c4a00">★</text>
+  </g>`;
+}
+function stillFlag(x, y) {
+  return `<g transform="translate(${x},${y})">
+    <rect width="6" height="48" fill="#fff"/>
+    <polygon points="6,0 36,14 6,28" fill="#7dffa3"/>
+  </g>`;
+}
+function stillBox(x, y, t) {
+  return `<g transform="translate(${x},${y})">
+    <rect width="100" height="38" rx="10" fill="#fff"/>
+    <text x="50" y="25" text-anchor="middle" font-size="13" font-family="Sarabun,sans-serif" font-weight="700" fill="#123047">${t}</text>
+  </g>`;
+}
+
+function getLevelArt(id) {
+  const GROUND = 178;
+  const arts = {
+    1: stillScene('ด่าน 1 · ทีละขั้น', [
+      stillBot(40, GROUND), stillCoin(180, 190), stillCoin(280, 190),
+      stillDoor(480, 154), stillFlag(550, 176),
+      stillBox(200, 50, '1 เริ่ม'), stillBox(320, 50, '2 เดิน'), stillBox(440, 50, '3 เปิด')
+    ]),
+    2: stillScene('ด่าน 2 · วางแผนก่อน', [
+      stillBot(40, GROUND), stillCoin(220, 190), stillDoor(500, 154),
+      stillBox(160, 50, 'คิดก่อน'), stillBox(300, 50, 'แล้วทำ')
+    ]),
+    3: stillScene('ด่าน 3 · แยกงาน', [
+      stillBot(36, GROUND), stillCoin(140, 190), stillCoin(230, 190), stillCoin(320, 190),
+      stillDoor(500, 154), stillBox(200, 48, 'เก็บทีละดวง')
+    ]),
+    4: stillScene('ด่าน 4 · รูปแบบซ้ำ', [
+      stillBot(28, GROUND),
+      stillCoin(130, 190), stillCoin(210, 190), stillCoin(290, 190), stillCoin(370, 190),
+      stillDoor(510, 154), stillBox(220, 48, 'ซ้ำแบบเดิม')
+    ]),
+    5: stillScene('ด่าน 5 · เลือกสิ่งจำเป็น', [
+      `<circle cx="160" cy="80" r="12" fill="#b8f2e6"/>`,
+      `<circle cx="230" cy="70" r="10" fill="#ffc9c9"/>`,
+      `<circle cx="300" cy="85" r="11" fill="#e599f7"/>`,
+      stillBot(40, GROUND), stillCoin(240, 190), stillDoor(500, 154),
+      stillBox(360, 48, 'ไม่ต้องใช้สี')
+    ]),
+    6: stillScene('ด่าน 6 · ทำซ้ำ', [
+      stillBot(28, GROUND), stillCoin(140, 190), stillCoin(230, 190), stillCoin(320, 190),
+      stillDoor(500, 154), stillBox(400, 48, 'ทำซ้ำ × 3')
+    ]),
+    7: stillScene('ด่าน 7 · ถ้าโล่งแล้วเดิน', [
+      stillBot(40, GROUND), stillCoin(250, 190), stillDoor(500, 154),
+      stillBox(160, 48, 'โล่งไหม?'), stillBox(300, 48, 'เดินหน้า')
+    ]),
+    8: stillScene('ด่าน 8 · หาข้อผิด', [
+      stillBot(40, GROUND), stillDoor(220, 154), stillFlag(520, 176),
+      stillBox(300, 48, 'ลำดับผิด'), stillBox(430, 48, 'แก้ให้ถูก')
+    ]),
+    9: stillScene('ด่าน 9 · หลายขั้น', [
+      stillBot(28, GROUND), stillCoin(160, 190), stillCoin(260, 190), stillDoor(500, 154),
+      stillBox(180, 48, 'แผน'), stillBox(300, 48, 'เก็บ'), stillBox(420, 48, 'เปิด')
+    ]),
+    10: stillScene('ด่าน 10 · สรุปนักคิด', [
+      stillBot(24, GROUND), stillCoin(140, 190), stillCoin(220, 190), stillCoin(300, 190),
+      stillDoor(480, 154), stillFlag(550, 176),
+      stillBox(160, 48, 'แยกงาน'), stillBox(290, 48, 'หารูปแบบ'), stillBox(430, 48, 'ตรวจ')
+    ])
+  };
+  return arts[id] || stillScene('CODE QUEST', [stillBot(280, GROUND)]);
+}
+
+
+/**
+ * Game Hub — ภาพนิ่งแต่ละด่าน + เรียงลำดับขั้นตอน
+ */
+const GameApp = {
+  session: null,
+  unlocked: 1,
+  levelBest: {},
+  currentLevel: null,
+  program: [],
+  attempt: 0,
+  startTime: 0,
+  dragIndex: null,
+  puzzleOpen: false,
+
+  async init() {
+    if (!Auth.guardPage('game')) return;
+    this.session = Auth.getSession();
+    document.getElementById('hubStudent').textContent =
+      `${this.session.name} (${this.session.studentId})`;
+
+    if (!this._bound) {
+      this._bound = true;
+      document.getElementById('btnLogout').onclick = () => {
+        Auth.logout();
+        navigateTo('login');
+      };
+      document.getElementById('btnSound').onclick = () => {
+        GameEngine.soundOn = !GameEngine.soundOn;
+        const btn = document.getElementById('btnSound');
+        btn.textContent = GameEngine.soundOn ? 'เสียง: เปิด' : 'เสียง: ปิด';
+        btn.setAttribute('aria-pressed', String(GameEngine.soundOn));
+      };
+      document.getElementById('btnBackHub').onclick = () => this.showHub();
+      const runBtn = document.getElementById('btnRun');
+      if (runBtn) runBtn.onclick = () => this.submitPuzzle();
+      const resetBtn = document.getElementById('btnReset');
+      if (resetBtn) resetBtn.onclick = () => this.resetBoard();
+      const clearBtn = document.getElementById('btnClear');
+      if (clearBtn) clearBtn.style.display = 'none';
+
+      document.getElementById('modalRetry').onclick = () => {
+        document.getElementById('resultModal').classList.add('hidden');
+        this.resetBoard();
+      };
+      document.getElementById('modalNext').onclick = () => {
+        document.getElementById('resultModal').classList.add('hidden');
+        const next = this.currentLevel.id + 1;
+        if (next <= 10 && next <= this.unlocked) this.openLevel(next);
+        else this.showHub();
+      };
+      document.getElementById('modalHub').onclick = () => {
+        document.getElementById('resultModal').classList.add('hidden');
+        this.showHub();
+      };
+    }
+
+    await this.refreshProgress();
+    this.showHub();
+  },
+
+  async refreshProgress() {
+    const res = await API.getStudentResult(this.session.studentId);
+    const games = res.games || [];
+    let maxPassed = 0;
+    this.levelBest = {};
+    for (let L = 1; L <= 10; L++) {
+      const attempts = games.filter((g) => g.level === L);
+      const best = attempts.filter((g) => g.success).sort((a, b) => b.score - a.score)[0];
+      this.levelBest[L] = { attempts: attempts.length, best, passed: !!best };
+      if (best) maxPassed = Math.max(maxPassed, L);
+    }
+    this.unlocked = Math.min(maxPassed + 1, 10);
+    if (this.session.status === 'GAME_COMPLETED' || this.session.status === 'POSTTEST_COMPLETED') {
+      this.unlocked = 10;
+    }
+    Auth.updateSession({ unlockedLevel: this.unlocked });
+  },
+
+  showHub() {
+    this.currentLevel = null;
+    this.puzzleOpen = false;
+    document.getElementById('hubView').classList.remove('hidden');
+    document.getElementById('playView').classList.add('hidden');
+
+    const passed = Object.values(this.levelBest).filter((x) => x.passed).length;
+    document.getElementById('hubProgress').style.width = `${(passed / 10) * 100}%`;
+    document.getElementById('hubProgressText').textContent = `${passed} / 10 ด่าน`;
+
+    const done = passed >= 10 || this.session.status === 'GAME_COMPLETED' ||
+      this.session.status === 'POSTTEST_COMPLETED';
+    const badge = document.getElementById('postReadyBadge');
+    const goResult = document.getElementById('btnGoPost');
+    if (badge) {
+      badge.textContent = 'ผ่านครบ 10 ด่านแล้ว';
+      badge.classList.toggle('hidden', !done);
+    }
+    if (goResult) {
+      goResult.textContent = 'ดูผลสรุป';
+      goResult.classList.toggle('hidden', !done);
+      if (!goResult.dataset.bound) {
+        goResult.dataset.bound = '1';
+        goResult.addEventListener('click', (e) => {
+          e.preventDefault();
+          navigateTo('result');
+        });
+      }
+    }
+    if (done && (this.session.status === 'PLAYING' || this.session.status === 'NOT_STARTED' ||
+      this.session.status === 'PRETEST_COMPLETED')) {
+      Auth.updateSession({ status: 'GAME_COMPLETED' });
+      this.session.status = 'GAME_COMPLETED';
+    }
+
+    const grid = document.getElementById('levelGrid');
+    grid.innerHTML = '';
+    LEVELS.forEach((lv) => {
+      const info = this.levelBest[lv.id] || { attempts: 0, passed: false };
+      const open = lv.id <= this.unlocked || info.passed;
+      const card = document.createElement('article');
+      card.className = 'level-card ' + (open ? 'open' : 'locked') + (info.passed ? ' passed' : '');
+      const stars = info.best ? '⭐'.repeat(info.best.stars) + '☆'.repeat(3 - info.best.stars) : '☆☆☆';
+      card.innerHTML = `
+        <div class="row">
+          <span class="badge">ด่าน ${lv.id}</span>
+          <span class="badge ${open ? 'badge-ok' : 'badge-lock'}">${open ? (info.passed ? 'ผ่านแล้ว' : 'พร้อมเล่น') : 'ล็อก'}</span>
+        </div>
+        <h3>${lv.name}</h3>
+        <p class="muted" style="margin:0; font-size:0.92rem;">${lv.objective}</p>
+        <div class="badge">${lv.skills.join(' + ')}</div>
+        <div class="stars">${stars}</div>
+        <div class="muted" style="font-size:0.85rem;">คะแนน: ${info.best ? info.best.score : '-'} · ทดลอง: ${info.attempts} ครั้ง</div>
+      `;
+      if (open) {
+        card.style.cursor = 'pointer';
+        card.tabIndex = 0;
+        card.onclick = () => this.openLevel(lv.id);
+        card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') this.openLevel(lv.id); };
+      }
+      grid.appendChild(card);
+    });
+  },
+
+  openLevel(id) {
+    if (CONFIG.RESEARCH_MODE && id > this.unlocked) return;
+    const level = getLevel(id);
+    this.currentLevel = level;
+    this.attempt = (this.levelBest[id]?.attempts || 0);
+    this.startTime = Date.now();
+    this.shufflePuzzle(level);
+
+    document.getElementById('hubView').classList.add('hidden');
+    document.getElementById('playView').classList.remove('hidden');
+    document.getElementById('playLevelBadge').textContent = `ด่าน ${level.id}`;
+    document.getElementById('playSkillBadge').textContent = level.skills.join(' + ');
+    document.getElementById('playTitle').textContent = level.name;
+    document.getElementById('playObjective').textContent = level.objective;
+    const lessonEl = document.getElementById('levelLesson');
+    if (lessonEl) {
+      lessonEl.textContent = 'บทเรียน: ' + (level.lesson || level.puzzle.hint);
+      lessonEl.classList.remove('hidden');
+    }
+
+    const still = document.getElementById('levelStill');
+    if (still) still.innerHTML = getLevelArt(level.id);
+
+    this.showPuzzle();
+  },
+
+  shufflePuzzle(level) {
+    const steps = level.puzzle.steps.map((s) => ({ ...s }));
+    if (level.buggyOrder) {
+      this.program = steps;
+      return;
+    }
+    if (level.id <= 3 && steps.length > 1) {
+      const i = Math.floor(Math.random() * (steps.length - 1));
+      [steps[i], steps[i + 1]] = [steps[i + 1], steps[i]];
+      this.program = steps;
+      return;
+    }
+    for (let i = steps.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [steps[i], steps[j]] = [steps[j], steps[i]];
+    }
+    this.program = steps;
+  },
+
+  showPuzzle() {
+    this.puzzleOpen = true;
+    const panel = document.getElementById('puzzlePanel');
+    if (panel) panel.classList.remove('hidden');
+    const title = document.getElementById('puzzleTitle');
+    if (title) title.textContent = this.currentLevel.puzzle.title;
+    document.getElementById('feedbackBox').textContent =
+      this.currentLevel.puzzle.hint + ' — เรียงจากบนลงล่าง แล้วกดตรวจลำดับ';
+    this.renderProgram();
+    const runBtn = document.getElementById('btnRun');
+    if (runBtn) runBtn.textContent = 'ตรวจลำดับ';
+  },
+
+  renderProgram() {
+    const list = document.getElementById('programList');
+    if (!list) return;
+    list.innerHTML = '';
+    this.program.forEach((cmd, index) => {
+      const row = document.createElement('div');
+      row.className = 'program-item';
+      row.draggable = true;
+      row.innerHTML = `
+        <span class="muted">${index + 1}.</span>
+        <span class="label">${cmd.text}</span>
+        <button type="button" class="icon-btn" data-act="up" style="background:#e6f5ff;color:#0b4f78;">↑</button>
+        <button type="button" class="icon-btn" data-act="down" style="background:#e6f5ff;color:#0b4f78;">↓</button>
+      `;
+      row.querySelector('[data-act="up"]').onclick = () => {
+        if (index === 0) return;
+        [this.program[index - 1], this.program[index]] = [this.program[index], this.program[index - 1]];
+        this.renderProgram();
+      };
+      row.querySelector('[data-act="down"]').onclick = () => {
+        if (index >= this.program.length - 1) return;
+        [this.program[index + 1], this.program[index]] = [this.program[index], this.program[index + 1]];
+        this.renderProgram();
+      };
+      row.addEventListener('dragstart', () => { this.dragIndex = index; row.classList.add('dragging'); });
+      row.addEventListener('dragend', () => { this.dragIndex = null; row.classList.remove('dragging'); });
+      row.addEventListener('dragover', (e) => { e.preventDefault(); row.classList.add('drop-target'); });
+      row.addEventListener('dragleave', () => row.classList.remove('drop-target'));
+      row.addEventListener('drop', (e) => {
+        e.preventDefault();
+        row.classList.remove('drop-target');
+        const from = this.dragIndex;
+        if (from == null || from === index) return;
+        const [item] = this.program.splice(from, 1);
+        this.program.splice(index, 0, item);
+        this.renderProgram();
+      });
+      list.appendChild(row);
+    });
+  },
+
+  resetBoard() {
+    this.shufflePuzzle(this.currentLevel);
+    this.showPuzzle();
+    document.getElementById('feedbackBox').textContent = 'เริ่มใหม่ — ดูภาพแล้วเรียงขั้นตอนอีกครั้ง';
+  },
+
+  async submitPuzzle() {
+    if (!this.puzzleOpen) {
+      document.getElementById('feedbackBox').textContent = 'เรียงขั้นตอนจากภาพนิ่ง แล้วกดตรวจลำดับ';
+      return;
+    }
+    this.attempt += 1;
+    const got = this.program.map((s) => s.id).join(',');
+    const need = this.currentLevel.puzzle.correct.join(',');
+    const ok = got === need;
+    const duration = Math.round((Date.now() - this.startTime) / 1000);
+
+    if (!ok) {
+      document.getElementById('feedbackBox').textContent = getFeedback('order');
+      GameEngine.beep(180, 0.12);
+      await this.logAttempt({
+        success: false, score: 0, stars: 0, duration,
+        errors: 1, commandsUsed: this.program.length
+      });
+      return;
+    }
+
+    const scored = scoreAttempt({
+      success: true,
+      commandCount: this.program.length,
+      optimal: this.currentLevel.puzzle.correct.length,
+      attempt: this.attempt,
+      duration,
+      errors: 0
+    });
+    GameEngine.beep(740, 0.12);
+    document.getElementById('feedbackBox').textContent = 'ถูกต้อง! เรียงขั้นตอนได้ครบตามภาพ';
+    await this.logAttempt({
+      success: true, score: scored.score, stars: scored.stars, duration,
+      errors: 0, commandsUsed: this.program.length
+    });
+    await this.refreshProgress();
+    this.showResultModal(scored);
+  },
+
+  async logAttempt(data, opts = {}) {
+    if (!opts.silent) AppUI.showLoading(true);
+    try {
+      const res = await API.saveGameProgress({
+        studentId: this.session.studentId,
+        level: this.currentLevel.id,
+        attempt: this.attempt,
+        duration: data.duration,
+        commandsUsed: data.commandsUsed,
+        success: data.success,
+        score: data.score,
+        stars: data.stars,
+        errors: data.errors,
+        commands: this.program.map((p) => p.id || p.text).join(','),
+        eventId: generateEventId(),
+        sessionId: this.session.sessionId
+      });
+      if (res.unlockedLevel) this.unlocked = res.unlockedLevel;
+      if (res.status) {
+        Auth.updateSession({ status: res.status, unlockedLevel: this.unlocked });
+        this.session.status = res.status;
+      }
+    } catch (err) {
+      if (!opts.silent) {
+        document.getElementById('feedbackBox').textContent =
+          err.message || 'การเชื่อมต่อขัดข้อง กำลังพยายามบันทึกข้อมูลอีกครั้ง';
+      }
+    } finally {
+      if (!opts.silent) AppUI.showLoading(false);
+    }
+  },
+
+  showResultModal(scored) {
+    const modal = document.getElementById('resultModal');
+    document.getElementById('modalTitle').textContent = 'ผ่านด่าน!';
+    document.getElementById('modalStars').textContent = '⭐'.repeat(scored.stars) + '☆'.repeat(3 - scored.stars);
+    document.getElementById('modalScore').textContent = `คะแนนด่าน: ${scored.score} / 100`;
+    document.getElementById('modalMsg').textContent =
+      scored.stars === 3 ? 'ผ่านดีมาก!' : scored.stars === 2 ? 'ผ่านแล้ว!' : 'ผ่านขั้นต่ำ — ลองเรียงให้เร็วและแม่นขึ้นได้';
+    const hasNext = this.currentLevel.id < 10 && this.currentLevel.id + 1 <= this.unlocked;
+    document.getElementById('modalNext').classList.toggle('hidden', !hasNext);
+    document.getElementById('modalHub').classList.toggle('hidden', hasNext);
+    if (this.currentLevel.id === 10) {
+      document.getElementById('modalMsg').textContent += ' ผ่านครบ 10 ด่านแล้ว — กดดูผลสรุปได้จาก Hub';
+      document.getElementById('modalNext').classList.add('hidden');
+      document.getElementById('modalHub').classList.remove('hidden');
+    }
+    modal.classList.remove('hidden');
+  }
+};
+
+function getFeedback(reason) {
+  const tips = {
+    order: ['ลองตรวจลำดับขั้นอีกครั้ง จากเริ่มจนจบ', 'ดูภาพนิ่งแล้วคิดว่าอะไรต้องเกิดก่อน'],
+    incomplete: ['ยังไม่ครบขั้นตอนที่ด่านนี้ต้องการ']
+  };
+  const list = tips[reason] || tips.incomplete;
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function scoreAttempt({ success, commandCount, optimal, attempt, duration, errors }) {
+  if (!success) return { score: 0, stars: 0 };
+  let score = 80;
+  if (commandCount <= (optimal || commandCount)) score += 10;
+  if (attempt <= 3) score += 6;
+  if (duration < 180) score += 4;
+  score = Math.min(100, score);
+  let stars = 2;
+  if (score >= 90) stars = 3;
+  else if (score < 75) stars = 1;
+  return { score, stars };
+}
+
+const GameEngine = {
+  soundOn: true,
+  _ac: null,
+  beep(freq, dur) {
+    if (!this.soundOn) return;
+    try {
+      const ctx = this._ac || (this._ac = new (window.AudioContext || window.webkitAudioContext)());
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.frequency.value = freq;
+      o.type = 'sine';
+      g.gain.value = 0.04;
+      o.connect(g); g.connect(ctx.destination);
+      o.start();
+      o.stop(ctx.currentTime + dur);
+    } catch (_) { /* ignore */ }
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.querySelector('[data-view]')) GameApp.init();
+});
+
+
+/**
+ * Result page — สรุปเกม 10 ด่าน (ไม่มี Pre/Post)
+ */
+async function loadResultPage() {
+  if (!Auth.guardPage('result')) return;
+  const session = Auth.getSession();
+  const nameEl = document.getElementById('resultStudent');
+  if (nameEl) nameEl.textContent = `${session.name} (${session.studentId})`;
+
+  const logoutBtn = document.getElementById('btnLogoutResult') || document.getElementById('btnLogout');
+  if (logoutBtn && !logoutBtn.dataset.bound) {
+    logoutBtn.dataset.bound = '1';
+    logoutBtn.onclick = () => {
+      Auth.logout();
+      navigateTo('login');
+    };
+  }
+
+  try {
+    const res = await API.getStudentResult(session.studentId);
+    const games = res.games || [];
+    const passed = {};
+    let stars = 0;
+    const bestScores = [];
+    games.filter((g) => g.success).forEach((g) => {
+      const L = Number(g.level);
+      if (!passed[L] || g.score > passed[L].score) passed[L] = g;
+    });
+    Object.values(passed).forEach((g) => {
+      stars += Number(g.stars || 0);
+      bestScores.push(Number(g.score || 0));
+    });
+    const levels = Object.keys(passed).length;
+    const avg = bestScores.length
+      ? Math.round(bestScores.reduce((a, b) => a + b, 0) / bestScores.length)
+      : 0;
+
+    document.getElementById('preScore').textContent = `${levels} / 10`;
+    document.getElementById('postScore').textContent = `${avg} / 100`;
+    document.getElementById('prePercent').textContent = levels >= 10 ? 'ผ่านครบทุกด่าน' : `เหลืออีก ${10 - levels} ด่าน`;
+    document.getElementById('postPercent').textContent = 'จากด่านที่ผ่าน';
+    document.getElementById('diffScore').textContent = `${stars} / 30`;
+    document.getElementById('gameProgress').textContent = String(games.length);
+
+    let msg = 'ขอบคุณที่ตั้งใจเรียนรู้และฝึกคิดอย่างเป็นขั้นตอน';
+    if (levels >= 10) msg = 'ผ่านครบ 10 ด่านแล้ว — เก่งมากที่เรียงขั้นตอนได้จนจบภารกิจ!';
+    else if (levels > 0) msg = `ผ่านแล้ว ${levels} ด่าน ลองด่านถัดไปต่อได้จาก Hub`;
+    document.getElementById('encourage').textContent = msg;
+    document.getElementById('closingMsg').textContent =
+      'ข้อความนี้แสดงเฉพาะผลของเธอเอง ไม่มีการเปรียบเทียบกับผู้อื่น';
+  } catch (err) {
+    document.getElementById('encourage').textContent = err.message || 'โหลดผลลัพธ์ไม่สำเร็จ';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.querySelector('[data-view]')) loadResultPage();
+});
+
+
+/**
+ * Teacher Dashboard
+ */
+const Dash = {
+  data: null,
+
+  async init() {
+    if (!Auth.requireTeacher()) return;
+
+    if (!this._bound) {
+      this._bound = true;
+      const logoutBtn = document.getElementById('btnLogoutDash') || document.getElementById('btnLogout');
+      if (logoutBtn) {
+        logoutBtn.onclick = () => {
+          Auth.logoutTeacher();
+          navigateTo('login');
+        };
+      }
+      document.getElementById('btnExportCSV').onclick = () => this.exportCSV();
+      document.getElementById('btnExportJSON').onclick = () => this.exportJSON();
+      document.getElementById('detailClose').onclick = () => this.closeDetail();
+      document.getElementById('searchInput').oninput = () => this.renderTable();
+      document.getElementById('classFilter').onchange = () => this.renderTable();
+      document.getElementById('statusFilter').onchange = () => this.renderTable();
+    }
+
+    await this.load();
+  },
+
+  async load() {
+    const res = await API.getDashboard();
+    this.data = res;
+    this.renderStats();
+    this.renderCharts();
+    this.fillFilters();
+    this.renderTable();
+  },
+
+  renderStats() {
+    const o = this.data.overview;
+    const items = [
+      ['นักเรียนทั้งหมด', o.totalStudents],
+      ['กำลังเล่น', o.playingCount],
+      ['ผ่าน 10 ด่าน', o.gameCompletedCount]
+    ];
+    const games = this.data.games || [];
+    const success = games.filter((g) => g.success);
+    const avgScore = success.length
+      ? Math.round(success.reduce((a, g) => a + Number(g.score || 0), 0) / success.length)
+      : 0;
+    items.push(['เฉลี่ยคะแนนด่าน', avgScore]);
+    document.getElementById('statGrid').innerHTML = items.map(([label, value]) => `
+      <div class="stat-card">
+        <div class="label">${label}</div>
+        <div class="value">${value}</div>
+      </div>
+    `).join('');
+  },
+
+  renderCharts() {
+    const o = this.data.overview;
+    const levels = this.data.levelStats || {};
+    document.getElementById('chartPrePost').innerHTML = Array.from({ length: 10 }, (_, i) => {
+      const L = i + 1;
+      const avg = Math.round(Number(levels[L]?.avgScore || 0));
+      return this.bar('L' + L, avg, 100);
+    }).join('');
+
+    document.getElementById('chartLevels').innerHTML = Array.from({ length: 10 }, (_, i) => {
+      const L = i + 1;
+      const n = levels[L]?.clearCount || 0;
+      return this.bar('L' + L, n, Math.max(1, o.totalStudents));
+    }).join('');
+  },
+
+  bar(label, value, max) {
+    const pct = Math.min(100, Math.round((Number(value) / max) * 100));
+    return `
+      <div class="bar-row">
+        <span>${label}</span>
+        <div class="bar-track"><span style="width:${pct}%"></span></div>
+        <span>${value}</span>
+      </div>`;
+  },
+
+  fillFilters() {
+    const classes = [...new Set(this.data.students.map((s) => s.class))].sort();
+    const sel = document.getElementById('classFilter');
+    if (!sel) return;
+    const keep = sel.value;
+    sel.innerHTML = '<option value="">ทุกชั้น</option>';
+    classes.forEach((c) => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      sel.appendChild(opt);
+    });
+    if (keep && classes.includes(keep)) sel.value = keep;
+  },
+
+  filteredStudents() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const cls = document.getElementById('classFilter').value;
+    const st = document.getElementById('statusFilter').value;
+    return this.data.students.filter((s) => {
+      if (cls && s.class !== cls) return false;
+      if (st && s.status !== st) return false;
+      if (q) {
+        const hay = `${s.student_id} ${s.name}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  },
+
+  renderTable() {
+    const tbody = document.querySelector('#studentTable tbody');
+    const rows = this.filteredStudents();
+    tbody.innerHTML = rows.map((s) => {
+      const games = (this.data.games || []).filter((g) =>
+        String(g.studentId || g.student_id) === String(s.student_id)
+      );
+      const passed = {};
+      games.filter((g) => g.success).forEach((g) => {
+        const L = Number(g.level);
+        if (!passed[L] || g.score > passed[L].score) passed[L] = g;
+      });
+      const n = Object.keys(passed).length;
+      const scores = Object.values(passed).map((g) => Number(g.score || 0));
+      const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : '–';
+      const stars = Object.values(passed).reduce((a, g) => a + Number(g.stars || 0), 0);
+      return `<tr>
+        <td><button type="button" class="linkish" data-id="${s.student_id}">${s.student_id} · ${s.name}</button></td>
+        <td>${s.class}</td>
+        <td>${n}/10</td>
+        <td>${avg}</td>
+        <td>${stars}</td>
+        <td>${games.length}</td>
+        <td>${s.status}</td>
+      </tr>`;
+    }).join('') || `<tr><td colspan="7">ไม่พบข้อมูล</td></tr>`;
+
+    tbody.querySelectorAll('button[data-id]').forEach((btn) => {
+      btn.onclick = () => this.openDetail(btn.dataset.id);
+    });
+  },
+
+  async openDetail(studentId) {
+    const res = await API.getStudentDetail(studentId);
+    const s = res.student;
+    const sum = res.summary || {};
+    document.getElementById('detailTitle').textContent = `${s.student_id} · ${s.name}`;
+    document.getElementById('detailStats').innerHTML = `
+      <div class="stat-card"><div class="label">ด่านที่ผ่าน</div><div class="value">${sum.completed_levels ?? 0}/10</div></div>
+      <div class="stat-card"><div class="label">สถานะ</div><div class="value" style="font-size:1rem;">${s.status}</div></div>
+    `;
+    const tbody = document.querySelector('#detailLevels tbody');
+    tbody.innerHTML = Array.from({ length: 10 }, (_, i) => {
+      const L = i + 1;
+      const info = res.levelBest[L] || {};
+      const best = info.best;
+      return `<tr>
+        <td>${L}</td>
+        <td>${best ? best.score : '–'}</td>
+        <td>${best ? best.stars : '–'}</td>
+        <td>${info.attempts || 0}</td>
+        <td>${best ? best.duration + 's' : '–'}</td>
+        <td>${best ? best.errors : '–'}</td>
+        <td>${info.status}</td>
+      </tr>`;
+    }).join('');
+
+    const modal = document.getElementById('detailModal');
+    modal.classList.remove('hidden');
+    modal.style.display = 'grid';
+  },
+
+  closeDetail() {
+    const modal = document.getElementById('detailModal');
+    modal.classList.add('hidden');
+    modal.style.display = 'none';
+  },
+
+  async exportJSON() {
+    const res = await API.exportData('json');
+    this.download(
+      'codequest-export.json',
+      JSON.stringify(res.data, null, 2),
+      'application/json'
+    );
+  },
+
+  async exportCSV() {
+    const res = await API.exportData('csv');
+    const students = res.data.students || [];
+    const headers = [
+      'student_id', 'name', 'class', 'status', 'completed_levels'
+    ];
+    const lines = [headers.join(',')];
+    students.forEach((s) => {
+      lines.push(headers.map((h) => csvEscape(s[h])).join(','));
+    });
+    // Game progress sheet-like section
+    lines.push('');
+    lines.push('timestamp,studentId,level,attempt,duration,commandsUsed,success,score,stars,errors');
+    (res.data.games || []).forEach((g) => {
+      lines.push([
+        g.timestamp, g.studentId, g.level, g.attempt, g.duration,
+        g.commandsUsed, g.success, g.score, g.stars, g.errors
+      ].map(csvEscape).join(','));
+    });
+    this.download('codequest-export.csv', lines.join('\n'), 'text/csv');
+  },
+
+  download(filename, text, type) {
+    const blob = new Blob([text], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+};
+
+function csvEscape(v) {
+  const s = v == null ? '' : String(v);
+  if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+  return s;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.querySelector('[data-view]')) Dash.init();
+});
+
+
+/**
+ * SPA bootstrap — เปิดมาที่หน้าแรกเสมอ ต้องล็อกอินก่อนเข้าใช้งาน
+ */
+document.addEventListener('DOMContentLoaded', () => {
+  bindLoginForms();
+
+  Router.on('home', () => updateHomeSessionUI());
+  Router.on('login', () => {
+    bindLoginForms();
+    updateLoginSessionUI();
+  });
+  Router.on('game', () => GameApp.init());
+  Router.on('result', () => loadResultPage());
+  Router.on('dashboard', () => Dash.init());
+
+  const params = new URLSearchParams(location.search);
+  let start = 'home';
+  if (params.get('mode') === 'teacher' || params.get('view') === 'dashboard') {
+    const teacher = Storage.getTeacherSession();
+    start = teacher ? 'dashboard' : 'login';
+  }
+
+  Router.start(start);
+});
+
+function updateHomeSessionUI() {
+  const box = document.getElementById('homeResumeBox');
+  if (!box) return;
+  const student = Auth.getSession();
+  if (student && student.role === 'student') {
+    box.classList.remove('hidden');
+    document.getElementById('homeResumeText').textContent =
+      `เคยเข้าใช้งานแล้ว: ${student.name} (${student.studentId}) · สถานะ ${student.status}`;
+  } else {
+    box.classList.add('hidden');
+  }
+}
+
+function updateLoginSessionUI() {
+  const box = document.getElementById('loginResumeBox');
+  if (!box) return;
+  const student = Auth.getSession();
+  if (student && student.role === 'student') {
+    box.classList.remove('hidden');
+    document.getElementById('loginResumeText').textContent =
+      `${student.name} (${student.studentId}) — กด「ทำต่อ」เพื่อไปต่อจากจุดเดิม`;
+  } else {
+    box.classList.add('hidden');
+  }
+}
+
+function continueStudentSession() {
+  const student = Auth.getSession();
+  if (!student) {
+    navigateTo('login');
+    return;
+  }
+  navigateTo(getRouteForStatus(student.status));
+}
+
+function logoutAndStayHome() {
+  Auth.logout();
+  Auth.logoutTeacher();
+  updateHomeSessionUI();
+  updateLoginSessionUI();
+  navigateTo('home');
+}
+
+  </script>
+</body>
+</html>
